@@ -86,7 +86,7 @@
         mk("rect", { x: 200, y: y + 4, width: 300, height: 22, rx: 5, fill: "#17142c" }, g);
         var bar = mk("rect", { x: 200, y: y + 8, width: 0, height: 14, rx: 4, fill: over ? HOT : "#16a8c2" }, g);
         mk("line", { x1: xb, x2: xb, y1: y, y2: y + 30, stroke: "#fff", "stroke-width": 2.5 }, g);
-        var lab = mk("text", { x: 200, y: y + 46, class: "lbl-s", fill: over ? "#ff8fc0" : "#7fe3f2", opacity: 0 }, g, gbp(r.actual) + " vs " + gbp(r.budget) + " (" + (over ? "+" : "") + Math.round((r.actual / r.budget - 1) * 100) + "%)");
+        var lab = mk("text", { x: 200, y: y + 46, class: "lbl-s", fill: over ? "#ff8fc0" : "#7fe3f2", opacity: 0 }, g, gbp(r.actual) + " vs " + gbp(r.budget) + " (" + (r.actual / r.budget > 3 ? Math.round(r.actual / r.budget) + "× budget" : (over ? "+" : "") + Math.round((r.actual / r.budget - 1) * 100) + "%") + ")");
         els.push({ bar: bar, lab: lab, w: 300 * r.actual / max });
       });
       vis.s3 = function (p) { els.forEach(function (e, i) { var k = ease(seg(p, .1 + i * .06, .3 + i * .06)); e.bar.setAttribute("width", e.w * k); e.lab.setAttribute("opacity", k); }); };

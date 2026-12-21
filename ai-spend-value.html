@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Spend &amp; Value: Token Management for an Insurer | Mohamed Zishan Rasheed</title>
-  <meta name="description" content="Case study: a token-management dashboard for a fictional UK insurer. Where AI spend goes, wrong-sized models, waste, a runaway agent, and what the spend is worth.">
+  <meta name="description" content="Case study: a token-management dashboard, stress-tested on a fictional UK insurer with three problems planted on purpose: wrong-sized models, caching left off and a runaway agent.">
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css">
   <style>
@@ -124,7 +124,7 @@
       <div class="inner">
         <div class="kicker">Case study · Token management</div>
         <h1>AI Spend &amp; Value: from tokens to business outcomes</h1>
-        <p class="sub">A token-management dashboard for an insurer: where the AI money goes, which tasks use the wrong model, what is wasted, and what the spend is actually worth.</p>
+        <p class="sub">A token-management dashboard, stress-tested on a fictional insurer with three problems planted on purpose: can it find where the AI money goes, which tasks use the wrong model, what is wasted, and what the spend is worth?</p>
         <p class="by">SQL · Python · JavaScript · December 2026 · <a href="ai-spend-dashboard.html" style="color:var(--c)">Open the live dashboard</a></p>
       </div>
       <div class="scroll-cue">Scroll</div>
@@ -137,7 +137,8 @@
         <p class="reveal">In my article <a href="hidden-economics-of-ai.html" style="color:var(--c)">The Hidden Economics of AI</a>, I asked who is keeping track once a whole organisation runs on AI. This project builds the answer: the dashboard a finance or operations team would need.</p>
         <p class="pull reveal">Where is the money going, are we using the right model, what is wasted, and is it worth it?</p>
         <p class="reveal">The company is <b>Aster Mutual</b>, a fictional UK insurer with 1,200 staff. Over 2026 it rolled out ten AI workflows across seven departments, from claims triage and customer chat to fraud screening and month-end reporting.</p>
-        <p class="reveal">No company publishes its internal AI logs, so the usage is <b>simulated</b>: a year of daily requests, tokens and tasks completed. Everything it is measured against is <b>real</b>: published per-token prices, the 2026 exchange rate and ONS pay data.</p>
+        <p class="reveal">No company publishes its internal AI logs, so this is a <b>stress test</b>. The usage is <b>simulated</b>, and three common problems are <b>planted on purpose</b>: tasks sent to bigger models than they need, caching left mostly off, and an agent that runs away for four days. The test is whether the dashboard finds them and sizes them correctly.</p>
+        <p class="reveal">Everything they are measured against is <b>real</b>: published per-token prices, the 2026 exchange rate and ONS pay data.</p>
       </div>
     </section>
 
@@ -147,20 +148,19 @@
         <div class="chapter reveal"><div class="num">02</div><h2>Where the money goes</h2></div>
         <div class="stat-row reveal"><div><b>£15,412</b><span>spent, Jan to Nov</span></div><div><b>3.4 bn</b><span>tokens</span></div><div><b>731k</b><span>requests</span></div></div>
         <p class="reveal">Spend grew from £276 in January to about £1,940 a month by November, as more teams switched workflows on.</p>
-        <p class="reveal">The split by model is the first surprise. The most capable, most expensive tier handled about half the work but took most of the money.</p>
+        <p class="reveal">The split by model shows the first planted problem. The most capable, most expensive tier handled about half the work but took most of the money.</p>
         <p class="pull reveal">Frontier models: 51% of the tokens, 83% of the spend.</p>
         <p class="reveal">That is not automatically wrong. Complex work needs a capable model. The question is whether every task sent there needed it.</p>
       </div>
     </section>
 
     <section class="scene" id="s3" data-title="Budget vs actual">
-      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Budget versus actual bars for seven departments in November; six are over budget."><g id="v3"></g></svg></div></div>
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Budget versus actual bars for seven departments in November; four are over budget."><g id="v3"></g></svg></div></div>
       <div class="copy">
-        <div class="chapter reveal"><div class="num">03</div><h2>Budgets set in January didn't survive the year</h2></div>
-        <p class="reveal">Each department was given a monthly AI budget in January. It is the same budget-versus-actual discipline as any other cost line, applied to tokens.</p>
-        <p class="reveal">By November, <b>6 of 7 departments were over</b>. Claims spent £874 against £560 (+56%), Customer Service £549 against £380 (+45%), and Underwriting £283 against £170 (+67%).</p>
-        <p class="reveal">Over the year as a whole, Claims ran 13.5% over and Underwriting 18% over. Finance, with one big job a month, came in under.</p>
-        <p class="pull c reveal">Budgets that ignore growth and model choice go stale within months.</p>
+        <div class="chapter reveal"><div class="num">03</div><h2>Budget vs actual, against a rule set in advance</h2></div>
+        <p class="reveal">Each department's monthly budget comes from a rule written down before any results were looked at: its <b>planned November volume, priced on the model its tasks need, plus 20%</b>. It is the same budget-versus-actual discipline as any other cost line, applied to tokens.</p>
+        <p class="reveal">In November, <b>4 of 7 departments were over</b>. HR's knowledge assistant, budgeted on the cheapest model but run mostly on Frontier, cost £142 against £4. Customer Service ran 48% over. Claims and Underwriting, whose biggest jobs genuinely need Frontier, came in under.</p>
+        <p class="pull c reveal">The overspend follows model choice, not volume: the dashboard points back to the planted problem.</p>
       </div>
     </section>
 
@@ -170,8 +170,9 @@
         <div class="chapter reveal"><div class="num">04</div><h2>Using the right model for the task</h2></div>
         <p class="reveal">Every workflow was given a task tier: <b>simple</b> (sorting complaints, first triage of a claim), <b>standard</b> (chat, summaries, emails) or <b>complex</b> (policy documents, the investigation agent, reporting).</p>
         <p class="reveal">I then repriced every request as if it had gone to the model its tier needs: simple on Small, standard on Mid, complex on Frontier. Same tokens, different price.</p>
-        <div class="stat-row reveal"><div><b>43%</b><span>of spend on a bigger model than needed</span></div><div><b>£1,659</b><span>of Frontier spend on simple tasks</span></div><div><b>£5,464</b><span>saved by routing, 35%</span></div></div>
+        <div class="stat-row reveal"><div><b>43%</b><span>of spend on a bigger model than needed, in this scenario</span></div><div><b>£1,659</b><span>of Frontier spend on simple tasks</span></div><div><b>£5,464</b><span>saved by routing, 35%</span></div></div>
         <p class="pull reveal">A simple classification task doesn't need the most powerful model.</p>
+        <p class="reveal">The size of this saving is set by how many tasks I sent to the wrong model. Halve the planted problem and the saving falls to about £2,700; remove it and the saving is zero. The scenario panel on the dashboard shows the full range.</p>
       </div>
     </section>
 
@@ -181,6 +182,7 @@
         <div class="chapter reveal"><div class="num">05</div><h2>Paying again for the same words</h2></div>
         <p class="reveal">Much of what each workflow sends is the same every time: its instructions, house style, policy wording and reference text. Providers bill repeated text at a fraction of the price if caching is switched on.</p>
         <p class="pull reveal">52% of the text sent to the models repeats. Only 6% was billed at the cached rate.</p>
+        <p class="reveal">That 6% is a planted setting. If caching were already half on, the same analysis would find about £2,150 instead.</p>
         <p class="reveal">Serving 90% of that repeated text from the cache would have saved <b>£4,198</b> over the eleven months, about 27% of the bill, without changing a single answer.</p>
       </div>
     </section>
@@ -189,9 +191,9 @@
       <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Daily cost of the claims investigation agent from mid-August to mid-October, with a pink spike on 14 to 17 September."><g id="v6"></g></svg></div></div>
       <div class="copy">
         <div class="chapter reveal"><div class="num">06</div><h2>The agent that wouldn't stop</h2></div>
-        <p class="reveal">The claims investigation agent works in loops: it retrieves files, analyses them, checks its own output and repeats. On <b>14 September</b> it started repeating far more than it needed to.</p>
+        <p class="reveal">The claims investigation agent works in loops: it retrieves files, analyses them, checks its own output and repeats. In the scenario, it is <b>planted</b> to start repeating far more than it needs to on <b>14 September</b>.</p>
         <p class="reveal">For four days its cost per investigation ran at up to <b>10.6 times</b> its normal level. It burned <b>151 million tokens</b> and £927, of which £826 bought nothing extra.</p>
-        <p class="reveal">The detector compares each workflow's daily cost per task with its own median over the previous four weeks. It caught all four days and raised no false alarms anywhere else in the year.</p>
+        <p class="reveal">The detector compares each workflow's daily cost per task with its own median over the previous four weeks. It flagged exactly the four planted days and nothing else. As a check, I reran the same year with no runaway: it flagged nothing.</p>
         <p class="pull c reveal">A daily cap per workflow would have stopped it on day one.</p>
       </div>
     </section>
@@ -221,7 +223,7 @@
       <div class="copy">
         <div class="chapter reveal"><div class="num">08</div><h2>What comes next</h2></div>
         <p class="reveal">Leaving out September's one-off, spend has grown by <b>5.4% a month</b> over the last six months. On that trend it reaches about £2,450 a month by March 2027.</p>
-        <p class="reveal">With routing and caching fixed, the same work costs about <b>half</b>: roughly £1,180 a month by March.</p>
+        <p class="reveal">In this scenario, with routing and caching fixed, the same work costs about <b>half</b>: roughly £1,180 a month by March.</p>
         <p class="pull reveal">The goal isn't the fewest tokens. It's the best outcome for the tokens used.</p>
         <p class="reveal">Recommendations for Aster Mutual: route by task tier, switch on caching, cap each workflow's daily spend, review budgets every quarter, and report cost per outcome alongside cost per token.</p>
       </div>
@@ -231,10 +233,18 @@
       <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Data pipeline: simulated usage and real prices feed SQLite, SQL views, Python analysis, then the dashboard."><g id="v9"></g></svg></div></div>
       <div class="copy">
         <div class="chapter reveal"><div class="num">09</div><h2>How it was built, and its limits</h2></div>
-        <p class="reveal"><b>Data:</b> a Python generator writes a year of daily usage for 10 workflows across 3 model tiers into SQLite: requests, input, cached and output tokens, and tasks completed. Growth, weekends, month-end reporting, model mix, caching behaviour and one runaway agent are built in.</p>
+        <p class="reveal"><b>Data:</b> a Python generator writes a year of daily usage for 10 workflows across 3 model tiers into SQLite: requests, input, cached and output tokens, and tasks completed. Growth, weekends and month-end reporting are simulated. The three planted problems are settings at the top of the generator, so they can be turned up, down or off, and budgets come from a fixed rule.</p>
+        <table class="reveal">
+          <thead><tr><th>Planted problem</th><th>Default</th><th>Tested</th></tr></thead>
+          <tbody>
+            <tr><td>Tasks on a bigger model than needed</td><td>100% of the oversized mixes</td><td>0 to 100%</td></tr>
+            <tr><td>Repeated text billed as cached</td><td>12%</td><td>12 to 90%</td></tr>
+            <tr><td>Runaway agent, 14 to 17 Sep</td><td>9× requests</td><td>on / off</td></tr>
+          </tbody>
+        </table>
         <p class="reveal"><b>Prices:</b> OpenAI API standard list prices, read 20 December 2026. Frontier is priced as gpt-6.3-astra ($8 in, $40 out per million tokens), Mid as gpt-6.2-sol ($2 / $10) and Small as gpt-6-luna ($0.10 / $0.50). They are converted at the 2026 average of $1.3408 to the pound.</p>
-        <p class="reveal"><b>Analysis:</b> SQL views price every row; Python does the routing what-if, caching, anomaly detection, value per task and the forecast.</p>
-        <p class="reveal"><b>Limits:</b> the usage is simulated, so the findings show the method, not one real company. Value counts API spend and staff time only. Task tiers and review times are assumptions. The forecast is a simple trend.</p>
+        <p class="reveal"><b>Analysis:</b> SQL views price every row; Python does the routing what-if, caching, anomaly detection, value per task and the forecast. The analysis never reads the planted settings, so it would run unchanged on real usage logs. A sweep reruns the year 25 times at different problem sizes.</p>
+        <p class="reveal"><b>Limits:</b> this is a stress test of the method, not evidence about any real company. The savings are only as large as the problems I planted. Value counts API spend and staff time only. Task tiers and review times are assumptions. The forecast is a simple trend.</p>
       </div>
     </section>
 

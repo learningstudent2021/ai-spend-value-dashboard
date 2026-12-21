@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Spend &amp; Value Dashboard | Mohamed Zishan Rasheed</title>
-  <meta name="description" content="A token-management dashboard for a fictional UK insurer: where AI spend goes, which tasks use the wrong model, what is wasted, and what the spend is worth.">
+  <meta name="description" content="A token-management dashboard, stress-tested on a fictional UK insurer with planted problems: where AI spend goes, which tasks use the wrong model, what is wasted, and what the spend is worth.">
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css">
   <style>
@@ -62,6 +62,16 @@
     table.vt th:first-child, table.vt td:first-child { text-align: left; }
     table.vt td { text-align: right; padding: 7px 6px; border-bottom: 1px solid #1c1834; font-variant-numeric: tabular-nums; }
     .hbar { display: inline-block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #16a8c2, #2fe0b0); vertical-align: middle; margin-right: 6px; }
+    .stress { margin: 10px 0 16px; padding: 12px 16px; border: 1px solid #ffb84d66; border-left: 4px solid #ffb84d; border-radius: 12px; background: #1a1424; font-size: .88rem; color: var(--text); line-height: 1.55; }
+    .stress a { color: #ffcf80; }
+    .scen label { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 600; margin: 10px 0 6px; }
+    .scen output { color: var(--accent-2); }
+    .scen input[type=range] { width: 100%; accent-color: var(--accent); }
+    .scgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: center; }
+    .scout { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .scout div { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #0d0b19; }
+    .scout b { display: block; font-size: 1.35rem; color: #fff; }
+    .scout span { font-size: .78rem; color: var(--muted); }
     .alerts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .al { border-radius: 14px; padding: 16px; background: #110f1f; border: 1px solid var(--c); box-shadow: 0 0 26px -12px var(--c); }
     .al .t { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--c); }
@@ -70,7 +80,7 @@
     .pulse { position: absolute; right: 16px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: #ff5fa2; box-shadow: 0 0 0 0 rgba(255,95,162,.7); animation: pulse 1.8s infinite; }
     @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(255,95,162,0); } 100% { box-shadow: 0 0 0 0 rgba(255,95,162,0); } }
     .tip { position: fixed; pointer-events: none; z-index: 50; background: rgba(14,12,28,.96); border: 1px solid var(--accent-2); border-radius: 8px; padding: 6px 10px; font-size: .8rem; color: #fff; display: none; }
-    @media (max-width: 900px) { .g-hero, .g-2, .g-2e, .alerts { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .g-hero, .g-2, .g-2e, .alerts, .scgrid { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { .flip .in { transition: none; } .pulse { animation: none; } }
   </style>
 </head>
@@ -90,7 +100,7 @@
     <p class="kicker">Token management · oversight dashboard</p>
     <h1 class="gradient">AI Spend &amp; Value Dashboard</h1>
     <p class="lead">Where a company's AI spend goes, which tasks use the wrong model, what is wasted, and what the spend is actually worth.</p>
-    <p class="note">Aster Mutual is a fictional UK insurer with 1,200 staff. Its usage is simulated; every price is a real published list price. January to November 2026, in pounds.</p>
+    <div class="stress" role="note"><b>Stress test, not a real company.</b> Aster Mutual is a fictional UK insurer with 1,200 staff and its usage is simulated. Three common problems were <b>planted on purpose</b> (oversized models, caching left off, and a runaway agent) to show how the dashboard finds and sizes them. The savings shown are only as big as the problems planted: <a href="#scenario">change them in the scenario panel</a>. Prices, exchange rate and pay are real. January to November 2026, in pounds.</div>
     <p class="linkrow"><a href="ai-spend-value.html">Read the case study &rarr;</a><a href="https://github.com/learningstudent2021/ai-spend-value-dashboard" target="_blank" rel="noopener noreferrer">Code on GitHub &rarr;</a><a href="hidden-economics-of-ai.html">The article behind it &rarr;</a></p>
 
     <div class="g g-hero">
@@ -115,7 +125,7 @@
       <div class="kpis">
         <div class="kpi"><b id="kSpend"></b><span>AI spend, Jan to Nov</span></div>
         <div class="kpi"><b id="kFront"></b><span>of spend went on Frontier models, for <span id="kFrontTok"></span> of tokens</span></div>
-        <div class="kpi"><b id="kSave"></b><span>potential saving from right-sizing models and switching on caching</span></div>
+        <div class="kpi"><b id="kSave"></b><span>potential saving in this scenario from right-sizing models and switching on caching</span></div>
         <div class="kpi"><b id="kGrow"></b><span>monthly growth in spend; Dec to Mar forecast below</span></div>
       </div>
     </div>
@@ -140,7 +150,6 @@
       <section class="pn" aria-label="Budget versus actual">
         <h2>Budget vs actual</h2>
         <p class="sub" id="bvaSub"></p>
-        <div class="seg" role="group" aria-label="Period"><button type="button" data-p="nov" aria-pressed="true">November</button><button type="button" data-p="ytd" aria-pressed="false">Year to date</button></div>
         <svg class="ch" id="bva" viewBox="0 0 520 300" role="img" aria-label="Budget versus actual by department"></svg>
       </section>
       <section class="pn sim" aria-label="Savings simulator">
@@ -156,6 +165,23 @@
         <p class="note" style="margin-top:10px">Right model: simple tasks on Small, standard on Mid, complex on Frontier. Same tokens, priced on the model the task needs.</p>
       </section>
     </div>
+
+    <section class="pn scen" id="scenario" style="margin-top:18px" aria-label="Scenario settings">
+      <h2>Scenario settings: how big are the planted problems?</h2>
+      <p class="sub">The headline numbers depend on how bad the planted problems are. Change them and see what the same analysis finds when the year is regenerated with those settings (25 pre-computed runs).</p>
+      <div class="scgrid">
+        <div>
+          <label for="scO">Oversized-model problem <output id="scOo"></output></label>
+          <input type="range" id="scO" min="0" max="4" step="1">
+          <p class="note">0% = every task on the model it needs. 100% = the default scenario, e.g. 60% of simple claim triage sent to Frontier.</p>
+          <label for="scC">Repeated text billed at the cached rate <output id="scCo"></output></label>
+          <input type="range" id="scC" min="0" max="4" step="1">
+          <p class="note">12% = the default scenario (caching barely on). 90% = caching working as intended.</p>
+        </div>
+        <div class="scout" id="scOut"></div>
+      </div>
+      <p class="note" id="scFalse" style="margin-top:10px"></p>
+    </section>
 
     <section class="pn" style="margin-top:18px" aria-label="Value by workflow">
       <h2>What the spend is worth, November</h2>
@@ -181,7 +207,7 @@
     var gbp = function (v, d) { return "£" + Number(v).toLocaleString("en-GB", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); };
     var big = function (v) { return v >= 1e9 ? (v / 1e9).toFixed(2) + " bn" : v >= 1e6 ? Math.round(v / 1e6) + " m" : Math.round(v / 1e3) + " k"; };
     var TIER = { Frontier: "#9d6bff", Mid: "#4f8bff", Small: "#16a8c2" };
-    var D, F, state = { dept: "all", period: "nov" }, tip = $("tip");
+    var D, F, state = { dept: "all" }, tip = $("tip");
 
     function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
     function hideTip() { tip.style.display = "none"; }
@@ -254,7 +280,7 @@
     }
 
     function bvaChart() {
-      var nov = state.period === "nov", out = D.depts.map(function (d) {
+      var nov = true, out = D.depts.map(function (d) {
         var rs = D.series.filter(function (r) { return r.dept_id === d.dept_id && (!nov || r.month === "2026-11"); });
         return { id: d.dept_id, name: d.department, budget: d.budget * (nov ? 1 : D.months.length), actual: sum(rs, "cost") };
       }).sort(function (a, b) { return b.actual - a.actual; });
@@ -267,12 +293,12 @@
         s += "<rect x='" + L + "' y='" + (y + 2) + "' width='" + (W - L - 90) + "' height='18' rx='4' fill='#17142c'/>";
         s += "<rect x='" + L + "' y='" + (y + 5) + "' width='" + Math.max(xa - L, 1) + "' height='12' rx='3' fill='" + (over ? "#ff5fa2" : "#16a8c2") + "'/>";
         s += "<line x1='" + xb + "' x2='" + xb + "' y1='" + (y - 1) + "' y2='" + (y + 23) + "' stroke='#ece9f7' stroke-width='2'/>";
-        s += "<text class='ax' x='" + (W - 84) + "' y='" + (y + 15) + "' fill='" + (over ? "#ff8fc0" : "#7fe3f2") + "'>" + (over ? "+" : "") + Math.round(pct) + "%</text></g>";
+        s += "<text class='ax' x='" + (W - 84) + "' y='" + (y + 15) + "' fill='" + (over ? "#ff8fc0" : "#7fe3f2") + "'>" + (pct > 200 ? (o.actual / o.budget).toFixed(0) + "× budget" : (over ? "+" : "") + Math.round(pct) + "%") + "</text></g>";
       });
       s += "<text class='ax' x='" + L + "' y='296'>White line = budget · pink = over · cyan = under</text>";
       $("bva").innerHTML = s;
       var overN = out.filter(function (o) { return o.actual > o.budget; }).length;
-      $("bvaSub").textContent = overN + " of " + out.length + " departments over budget " + (nov ? "in November" : "so far this year") + ". Budgets were set in January.";
+      $("bvaSub").textContent = overN + " of " + out.length + " departments over budget in November. Budgets follow a rule fixed in advance: each department's planned November volume, priced on the model its tasks need, plus 20%.";
     }
 
     function sim() {
@@ -290,6 +316,19 @@
         "<text x='75' y='78' text-anchor='middle' font-size='22' font-weight='800' fill='#fff'>" + Math.round(saved * 100) + "%</text><text x='75' y='96' text-anchor='middle' class='ax'>saved</text>";
     }
 
+    function scenario() {
+      var S = D.sweep, o = S.oversize[+$("scO").value], c = S.cache_hit[+$("scC").value];
+      var g = S.grid.filter(function (r) { return r.oversize === o && r.cache_hit === c; })[0];
+      var isDef = o === S.defaults.oversize && c === S.defaults.cache_hit;
+      $("scOo").textContent = Math.round(o * 100) + "%"; $("scCo").textContent = Math.round(c * 100) + "%";
+      $("scOut").innerHTML = "<div><b>" + gbp(g.total) + "</b><span>AI spend, Jan to Nov</span></div>" +
+        "<div><b>" + gbp(g.routing_saving) + "</b><span>found by right-sizing models</span></div>" +
+        "<div><b>" + gbp(g.caching_saving) + "</b><span>found by switching on caching</span></div>" +
+        "<div><b>" + g.depts_over_nov + " of 7</b><span>departments over budget in November</span></div>" +
+        "<div style='grid-column:1/-1;border-style:dashed'><span>" + (isDef ? "These are the default settings, used everywhere else on this page." : "The rest of the page still shows the default scenario (100% and 12%).") + "</span></div>";
+      $("scFalse").textContent = "Detector check: on the same year with no runaway planted, the runaway detector flags " + S.no_runaway.flagged_days + " days. With the runaway planted, it flags the 4 planted days and nothing else.";
+    }
+
     function valueTable() {
       var deptOf = {}; D.series.forEach(function (r) { });
       var wfDept = { fnol: "claims", claimsum: "claims", agent: "claims", chat: "service", broker: "broker", policy: "uw", fraud: "fraud", complaint: "fraud", report: "finance", kb: "people" };
@@ -304,9 +343,9 @@
     function alerts() {
       var run = F.runaway, rt = F.routing, ca = F.caching;
       $("alerts").innerHTML =
-        "<div class='al' style='--c:#ff5fa2;position:relative'><span class='pulse'></span><div class='t'>Anomaly · " + run.start.slice(8) + "–" + run.end.slice(8) + " Sep</div><b>Runaway agent: " + run.workflow + "</b><p>Cost per task ran " + run.peak_ratio + "× its normal level for " + run.days + " days: " + big(run.tokens) + " tokens and " + gbp(run.excess_gbp) + " of spend that did nothing extra. A daily cap per workflow would have stopped it on day one.</p></div>" +
-        "<div class='al' style='--c:#9d6bff'><div class='t'>Model choice</div><b>" + gbp(rt.simple_tasks_on_frontier_gbp) + " of Frontier spend on simple tasks</b><p>" + Math.round(rt.share_of_spend_on_oversized_models * 100) + "% of all spend went on a model bigger than the task needed. Routing each task to the right model saves " + gbp(rt.saving_gbp) + " over the period.</p></div>" +
-        "<div class='al' style='--c:#22e4ff'><div class='t'>Waste</div><b>Repeated text paid for again and again</b><p>" + Math.round(ca.repeated_input_share * 100) + "% of the text sent to models repeats (instructions, policy wording), but only " + Math.round(ca.billed_as_cached_share * 100) + "% was billed at the cheaper cached rate. Caching would save " + gbp(ca.saving_gbp) + ".</p></div>";
+        "<div class='al' style='--c:#ff5fa2;position:relative'><span class='pulse'></span><div class='t'>Anomaly · " + run.start.slice(8) + "–" + run.end.slice(8) + " Sep</div><b>Planted runaway agent caught: " + run.workflow + "</b><p>The detector compares each day's cost per task with that workflow's previous four weeks. It flagged exactly the " + run.days + " planted days (peak " + run.peak_ratio + "× normal, " + big(run.tokens) + " tokens, " + gbp(run.excess_gbp) + " of extra spend) and nothing else. A daily cap per workflow would stop a real one on day one.</p></div>" +
+        "<div class='al' style='--c:#9d6bff'><div class='t'>Model choice</div><b>Planted: " + gbp(rt.simple_tasks_on_frontier_gbp) + " of Frontier spend on simple tasks</b><p>In this scenario " + Math.round(rt.share_of_spend_on_oversized_models * 100) + "% of spend went on a model bigger than the task needed. Routing each task to the right model would save " + gbp(rt.saving_gbp) + " over the period.</p></div>" +
+        "<div class='al' style='--c:#22e4ff'><div class='t'>Waste</div><b>Planted: repeated text paid for again and again</b><p>In this scenario " + Math.round(ca.repeated_input_share * 100) + "% of the text sent to models repeats (instructions, policy wording), but only " + Math.round(ca.billed_as_cached_share * 100) + "% is billed at the cheaper cached rate. Caching would save " + gbp(ca.saving_gbp) + ".</p></div>";
     }
 
     function monthName(m) { return new Date(m + "-01T12:00:00Z").toLocaleString("en-GB", { month: "long", timeZone: "UTC" }); }
@@ -334,9 +373,10 @@
       D = data; F = data.findings;
       $("chips").innerHTML = "<button class='chip' type='button' data-d='all' aria-pressed='true'>All departments</button>" + D.depts.map(function (d) { return "<button class='chip' type='button' data-d='" + d.dept_id + "' aria-pressed='false'>" + d.department + "</button>"; }).join("");
       $("chips").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; state.dept = b.dataset.d; [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b); }); render(); };
-      document.querySelector(".seg").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; state.period = b.dataset.p; [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b); }); bvaChart(); };
+      var S = D.sweep; $("scO").value = S.oversize.indexOf(S.defaults.oversize); $("scC").value = S.cache_hit.indexOf(S.defaults.cache_hit);
+      $("scO").oninput = $("scC").oninput = scenario;
       $("route").oninput = sim; $("cache").onchange = sim;
-      hero(); tierChart(); alerts(); render(); sim();
+      hero(); tierChart(); alerts(); render(); sim(); scenario();
     }
     fetch("ai-spend-data.json").then(function (r) { return r.json(); }).then(init).catch(function () { document.querySelector(".lead").textContent = "The data could not be loaded. Please refresh."; });
   })();
