@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Mohamed Zishan Rasheed</title>
+  <meta name="description" content="Data analytics projects in finance and education: a budget dashboard, a late-payment model, a student early-warning model and an analysis of the GCSE disadvantage gap.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="orbit.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">Zishan Rasheed</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="wide">
+    <h1 class="gradient">Projects</h1>
+    <p class="lead">Five projects across finance, education and AI cost. Each has a case study, live app and code.</p>
+    <div id="projects"></div>
+    <noscript>
+      <ul>
+        <li><a href="finance-dashboard.html">Finance Performance Dashboard</a></li>
+        <li><a href="late-payment-risk.html">Late-Payment Risk Model</a></li>
+        <li><a href="student-early-warning.html">Student Early-Warning Model</a></li>
+        <li><a href="disadvantage-gap.html">The Disadvantage Gap</a></li>
+        <li><a href="ai-spend-value.html">AI Spend &amp; Value Dashboard</a></li>
+      </ul>
+    </noscript>
+  </main>
+
+  <footer>
+    <p>&copy; Mohamed Zishan Rasheed</p>
+  </footer>
+  <script src="orbit.js"></script>
+  <script>
+  Orbit.mount({
+    root: document.getElementById("projects"), noun: "project",
+    items: [
+      { id: "fin", cat: "Finance", color: "#9d6bff", stat: "25.7%", statLabel: "under budget on operating profit",
+        title: "Finance Performance Dashboard", short: "Budget vs actual dashboard",
+        plain: "Turns a company's raw accounts into a dashboard showing where it beat or missed its budget.",
+        found: ["Operating profit came in 25.7% under budget.", "One sales channel earned under 1% gross margin."],
+        topics: ["finance", "sql", "powerbi", "python"],
+        links: [{ label: "Read the case study", short: "Case study", href: "finance-dashboard.html", primary: true },
+                { label: "Open the live dashboard", short: "Live dashboard", href: "https://finance-performance-dashboard.streamlit.app", external: true },
+                { label: "Code on GitHub", href: "https://github.com/learningstudent2021/finance-performance-dashboard", external: true }] },
+      { id: "late", cat: "Finance", color: "#4f8bff", stat: "69%", statLabel: "of invoices it rates High risk were paid late",
+        title: "Late-Payment Risk Model", short: "Which invoices will be paid late?",
+        plain: "Predicts which customer invoices will be paid late, on the day they are sent.",
+        found: ["Ranks risky invoices well: 0.87 ROC-AUC on invoices it had never seen.", "The riskiest fifth of invoices hold about half of all late payments."],
+        topics: ["finance", "python", "ml", "js"],
+        links: [{ label: "Read the case study", short: "Case study", href: "late-payment-risk.html", primary: true },
+                { label: "Try the live risk scorer", short: "Live app", href: "late-payment-app.html" },
+                { label: "Code on GitHub", href: "https://github.com/learningstudent2021/late-payment-risk-model", external: true }] },
+      { id: "sew", cat: "Education", color: "#22e4ff", stat: "86%", statLabel: "of students who missed an early assignment failed or dropped out",
+        title: "Student Early-Warning Model", short: "Who needs help by week 4?",
+        plain: "Spots students who are likely to fail or drop out, in the first four weeks of a course.",
+        found: ["Logging in regularly matters more than how much students click.", "Its flags are right more often than a simple rule in every course run tested."],
+        topics: ["education", "python", "ml", "js", "fair"],
+        links: [{ label: "Read the case study", short: "Case study", href: "student-early-warning.html", primary: true },
+                { label: "Try the live checker", short: "Live app", href: "student-early-warning-app.html" },
+                { label: "Code on GitHub", href: "https://github.com/learningstudent2021/student-early-warning", external: true }] },
+      { id: "gap", cat: "Education", color: "#2fe0b0", stat: "15.5", statLabel: "points: how far poorer pupils trail at GCSE",
+        title: "The Disadvantage Gap", short: "Which schools close the GCSE gap?",
+        plain: "Shows how far poorer pupils fall behind at GCSE, where the gap is smallest, and which schools close it.",
+        found: ["Disadvantaged pupils in London score about 10 points more than in the South East.", "Only 133 of 2,890 schools got them up to the national average for everyone else."],
+        topics: ["education", "python", "public", "js"],
+        links: [{ label: "Read the case study", short: "Case study", href: "disadvantage-gap.html", primary: true },
+                { label: "Open the live explorer", short: "Live app", href: "disadvantage-gap-explorer.html" },
+                { label: "Code on GitHub", href: "https://github.com/learningstudent2021/disadvantage-gap", external: true }] }
+      ,
+      { id: "aispend", cat: "Finance · AI", color: "#ff7ad9", stat: "52%", statLabel: "of AI spend could be saved by right-sizing models and caching",
+        title: "AI Spend & Value Dashboard", short: "Where does the AI money go?",
+        plain: "A dashboard that shows where a company's AI spend goes, what is wasted, and what it is actually worth.",
+        found: ["Frontier models did half the work but took 83% of the spend.", "£1,938 of AI did 35,689 tasks in a month and freed about 4,900 staff hours."],
+        topics: ["finance", "sql", "python", "js", "tokens"],
+        links: [{ label: "Read the case study", short: "Case study", href: "ai-spend-value.html", primary: true },
+                { label: "Open the live dashboard", short: "Live dashboard", href: "ai-spend-dashboard.html" },
+                { label: "Code on GitHub", href: "https://github.com/learningstudent2021/ai-spend-value-dashboard", external: true }] }
+    ],
+    topics: [
+      { id: "finance", label: "Finance", hub: true }, { id: "education", label: "Education", hub: true },
+      { id: "python", label: "Python" }, { id: "sql", label: "SQL" }, { id: "powerbi", label: "Power BI" },
+      { id: "ml", label: "Machine learning" }, { id: "js", label: "JavaScript" },
+      { id: "public", label: "Public data" }, { id: "fair", label: "Fairness" },
+      { id: "tokens", label: "Token management" }
+    ]
+  });
+  </script>
+  <script src="motion.js" defer></script>
+</body>
+</html>

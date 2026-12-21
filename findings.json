@@ -1,0 +1,555 @@
+{
+ "assumptions": {
+  "fx_usd_per_gbp": 1.3408,
+  "hourly_pay_gbp": 20.81,
+  "on_cost_multiplier": 1.3,
+  "cache_hit_actual": 0.12,
+  "manual_gbp_per_hour": 27.05,
+  "target_cache_hit": 0.9
+ },
+ "totals": {
+  "cost_gbp": 15412,
+  "tokens": 3377987286,
+  "requests": 731195
+ },
+ "monthly": [
+  {
+   "month": "2026-01",
+   "cost": 276.0,
+   "tokens": 57952804
+  },
+  {
+   "month": "2026-02",
+   "cost": 459.0,
+   "tokens": 99423846
+  },
+  {
+   "month": "2026-03",
+   "cost": 851.0,
+   "tokens": 198010004
+  },
+  {
+   "month": "2026-04",
+   "cost": 1197.0,
+   "tokens": 259552811
+  },
+  {
+   "month": "2026-05",
+   "cost": 1305.0,
+   "tokens": 284455470
+  },
+  {
+   "month": "2026-06",
+   "cost": 1478.0,
+   "tokens": 322349784
+  },
+  {
+   "month": "2026-07",
+   "cost": 1701.0,
+   "tokens": 371111851
+  },
+  {
+   "month": "2026-08",
+   "cost": 1642.0,
+   "tokens": 367147850
+  },
+  {
+   "month": "2026-09",
+   "cost": 2637.0,
+   "tokens": 540651171
+  },
+  {
+   "month": "2026-10",
+   "cost": 1926.0,
+   "tokens": 434986064
+  },
+  {
+   "month": "2026-11",
+   "cost": 1938.0,
+   "tokens": 442345631
+  }
+ ],
+ "budget_vs_actual": [
+  {
+   "department": "Claims",
+   "budget": 6160,
+   "actual": 6993.294,
+   "variance": 833.294,
+   "variance_pct": 0.135
+  },
+  {
+   "department": "Customer Service",
+   "budget": 4180,
+   "actual": 3956.002,
+   "variance": -223.998,
+   "variance_pct": -0.054
+  },
+  {
+   "department": "Underwriting",
+   "budget": 1870,
+   "actual": 2212.177,
+   "variance": 342.177,
+   "variance_pct": 0.183
+  },
+  {
+   "department": "HR & Internal",
+   "budget": 1320,
+   "actual": 1251.731,
+   "variance": -68.269,
+   "variance_pct": -0.052
+  },
+  {
+   "department": "Fraud & Compliance",
+   "budget": 495,
+   "actual": 404.78,
+   "variance": -90.22,
+   "variance_pct": -0.182
+  },
+  {
+   "department": "Finance",
+   "budget": 330,
+   "actual": 344.239,
+   "variance": 14.239,
+   "variance_pct": 0.043
+  },
+  {
+   "department": "Broker Relations",
+   "budget": 275,
+   "actual": 249.901,
+   "variance": -25.099,
+   "variance_pct": -0.091
+  }
+ ],
+ "budget_vs_actual_nov": [
+  {
+   "department": "Claims",
+   "budget": 560,
+   "actual": 873.66
+  },
+  {
+   "department": "Customer Service",
+   "budget": 380,
+   "actual": 549.2
+  },
+  {
+   "department": "Underwriting",
+   "budget": 170,
+   "actual": 283.34
+  },
+  {
+   "department": "HR & Internal",
+   "budget": 120,
+   "actual": 141.77
+  },
+  {
+   "department": "Fraud & Compliance",
+   "budget": 45,
+   "actual": 48.15
+  },
+  {
+   "department": "Broker Relations",
+   "budget": 25,
+   "actual": 28.17
+  },
+  {
+   "department": "Finance",
+   "budget": 30,
+   "actual": 14.2
+  }
+ ],
+ "by_workflow": [
+  {
+   "workflow": "Claims investigation agent",
+   "department": "Claims",
+   "task_tier": "complex",
+   "cost": 4389.0,
+   "tokens": 697365291,
+   "frontier_cost": 4111.0
+  },
+  {
+   "workflow": "Customer chat assistant",
+   "department": "Customer Service",
+   "task_tier": "standard",
+   "cost": 3956.0,
+   "tokens": 1081956241,
+   "frontier_cost": 2720.0
+  },
+  {
+   "workflow": "Policy document summaries",
+   "department": "Underwriting",
+   "task_tier": "complex",
+   "cost": 2212.0,
+   "tokens": 473481926,
+   "frontier_cost": 1953.0
+  },
+  {
+   "workflow": "Claim file summaries",
+   "department": "Claims",
+   "task_tier": "standard",
+   "cost": 1937.0,
+   "tokens": 482754398,
+   "frontier_cost": 1538.0
+  },
+  {
+   "workflow": "Internal knowledge assistant",
+   "department": "HR & Internal",
+   "task_tier": "simple",
+   "cost": 1252.0,
+   "tokens": 296933616,
+   "frontier_cost": 1035.0
+  },
+  {
+   "workflow": "First-notice-of-loss triage",
+   "department": "Claims",
+   "task_tier": "simple",
+   "cost": 667.0,
+   "tokens": 142627815,
+   "frontier_cost": 578.0
+  },
+  {
+   "workflow": "Fraud note screening",
+   "department": "Fraud & Compliance",
+   "task_tier": "standard",
+   "cost": 352.0,
+   "tokens": 93801502,
+   "frontier_cost": 272.0
+  },
+  {
+   "workflow": "Monthly reporting drafts",
+   "department": "Finance",
+   "task_tier": "complex",
+   "cost": 344.0,
+   "tokens": 45601604,
+   "frontier_cost": 330.0
+  },
+  {
+   "workflow": "Broker email drafting",
+   "department": "Broker Relations",
+   "task_tier": "standard",
+   "cost": 250.0,
+   "tokens": 49278016,
+   "frontier_cost": 184.0
+  },
+  {
+   "workflow": "Complaint classification",
+   "department": "Fraud & Compliance",
+   "task_tier": "simple",
+   "cost": 53.0,
+   "tokens": 14186877,
+   "frontier_cost": 46.0
+  }
+ ],
+ "by_tier": [
+  {
+   "tier": "Frontier",
+   "cost": 12766.0,
+   "tokens": 1711966175
+  },
+  {
+   "tier": "Mid",
+   "cost": 2619.0,
+   "tokens": 1386945339
+  },
+  {
+   "tier": "Small",
+   "cost": 27.0,
+   "tokens": 279075772
+  }
+ ],
+ "routing": {
+  "saving_gbp": 5464,
+  "share_of_spend_on_oversized_models": 0.433,
+  "simple_tasks_on_frontier_gbp": 1659
+ },
+ "routing_curve_nov": [
+  {
+   "moved": 0.0,
+   "cost": 1938
+  },
+  {
+   "moved": 0.1,
+   "cost": 1873
+  },
+  {
+   "moved": 0.2,
+   "cost": 1808
+  },
+  {
+   "moved": 0.3,
+   "cost": 1743
+  },
+  {
+   "moved": 0.4,
+   "cost": 1678
+  },
+  {
+   "moved": 0.5,
+   "cost": 1613
+  },
+  {
+   "moved": 0.6,
+   "cost": 1548
+  },
+  {
+   "moved": 0.7,
+   "cost": 1483
+  },
+  {
+   "moved": 0.8,
+   "cost": 1417
+  },
+  {
+   "moved": 0.9,
+   "cost": 1352
+  },
+  {
+   "moved": 1.0,
+   "cost": 1287
+  }
+ ],
+ "caching": {
+  "repeated_input_share": 0.524,
+  "billed_as_cached_share": 0.063,
+  "saving_gbp": 4198
+ },
+ "anomalies": [
+  {
+   "date": "2026-09-14",
+   "workflow": "Claims investigation agent",
+   "cost": 255.44,
+   "tokens": 41634178,
+   "outcomes": 33,
+   "ratio": 8.78
+  },
+  {
+   "date": "2026-09-15",
+   "workflow": "Claims investigation agent",
+   "cost": 276.36,
+   "tokens": 45446716,
+   "outcomes": 36,
+   "ratio": 8.7
+  },
+  {
+   "date": "2026-09-16",
+   "workflow": "Claims investigation agent",
+   "cost": 188.23,
+   "tokens": 30302016,
+   "outcomes": 20,
+   "ratio": 10.61
+  },
+  {
+   "date": "2026-09-17",
+   "workflow": "Claims investigation agent",
+   "cost": 207.0,
+   "tokens": 33655555,
+   "outcomes": 25,
+   "ratio": 9.34
+  }
+ ],
+ "runaway": {
+  "workflow": "Claims investigation agent",
+  "start": "2026-09-14",
+  "end": "2026-09-17",
+  "days": 4,
+  "tokens": 151038465,
+  "cost_gbp": 927,
+  "excess_gbp": 826,
+  "peak_ratio": 10.6
+ },
+ "value_nov": [
+  {
+   "wf_id": "report",
+   "workflow": "Monthly reporting drafts",
+   "outcome_unit": "report packs drafted",
+   "manual_minutes": 240,
+   "review_minutes": 90,
+   "cost": 14.201,
+   "tokens": 2119409,
+   "outcomes": 4,
+   "ai_cost_per_outcome": 3.55,
+   "manual_cost_per_outcome": 108.212,
+   "review_cost_per_outcome": 40.58,
+   "net_saving_per_outcome": 64.082,
+   "hours_freed": 10.0,
+   "value_ratio": 19.051
+  },
+  {
+   "wf_id": "agent",
+   "workflow": "Claims investigation agent",
+   "outcome_unit": "investigations prepared",
+   "manual_minutes": 90,
+   "review_minutes": 30,
+   "cost": 591.574,
+   "tokens": 96661485,
+   "outcomes": 704,
+   "ai_cost_per_outcome": 0.84,
+   "manual_cost_per_outcome": 40.58,
+   "review_cost_per_outcome": 13.526,
+   "net_saving_per_outcome": 26.213,
+   "hours_freed": 704.0,
+   "value_ratio": 32.194
+  },
+  {
+   "wf_id": "policy",
+   "workflow": "Policy document summaries",
+   "outcome_unit": "policy documents summarised",
+   "manual_minutes": 25,
+   "review_minutes": 8,
+   "cost": 283.345,
+   "tokens": 63299117,
+   "outcomes": 1428,
+   "ai_cost_per_outcome": 0.198,
+   "manual_cost_per_outcome": 11.272,
+   "review_cost_per_outcome": 3.607,
+   "net_saving_per_outcome": 7.467,
+   "hours_freed": 404.6,
+   "value_ratio": 38.63
+  },
+  {
+   "wf_id": "chat",
+   "workflow": "Customer chat assistant",
+   "outcome_unit": "customer enquiries resolved",
+   "manual_minutes": 8,
+   "review_minutes": 2,
+   "cost": 549.197,
+   "tokens": 154858896,
+   "outcomes": 11989,
+   "ai_cost_per_outcome": 0.046,
+   "manual_cost_per_outcome": 3.607,
+   "review_cost_per_outcome": 0.902,
+   "net_saving_per_outcome": 2.659,
+   "hours_freed": 1198.9,
+   "value_ratio": 59.057
+  },
+  {
+   "wf_id": "kb",
+   "workflow": "Internal knowledge assistant",
+   "outcome_unit": "staff questions answered",
+   "manual_minutes": 5,
+   "review_minutes": 1,
+   "cost": 141.772,
+   "tokens": 35453079,
+   "outcomes": 5164,
+   "ai_cost_per_outcome": 0.027,
+   "manual_cost_per_outcome": 2.254,
+   "review_cost_per_outcome": 0.451,
+   "net_saving_per_outcome": 1.776,
+   "hours_freed": 344.267,
+   "value_ratio": 65.693
+  },
+  {
+   "wf_id": "claimsum",
+   "workflow": "Claim file summaries",
+   "outcome_unit": "claim files summarised",
+   "manual_minutes": 20,
+   "review_minutes": 6,
+   "cost": 212.808,
+   "tokens": 55291989,
+   "outcomes": 3677,
+   "ai_cost_per_outcome": 0.058,
+   "manual_cost_per_outcome": 9.018,
+   "review_cost_per_outcome": 2.705,
+   "net_saving_per_outcome": 6.254,
+   "hours_freed": 857.967,
+   "value_ratio": 109.068
+  },
+  {
+   "wf_id": "broker",
+   "workflow": "Broker email drafting",
+   "outcome_unit": "broker emails drafted",
+   "manual_minutes": 6,
+   "review_minutes": 2,
+   "cost": 28.174,
+   "tokens": 5844207,
+   "outcomes": 2596,
+   "ai_cost_per_outcome": 0.011,
+   "manual_cost_per_outcome": 2.705,
+   "review_cost_per_outcome": 0.902,
+   "net_saving_per_outcome": 1.793,
+   "hours_freed": 173.067,
+   "value_ratio": 166.181
+  },
+  {
+   "wf_id": "fraud",
+   "workflow": "Fraud note screening",
+   "outcome_unit": "cases screened",
+   "manual_minutes": 10,
+   "review_minutes": 4,
+   "cost": 42.351,
+   "tokens": 11705789,
+   "outcomes": 2881,
+   "ai_cost_per_outcome": 0.015,
+   "manual_cost_per_outcome": 4.509,
+   "review_cost_per_outcome": 1.804,
+   "net_saving_per_outcome": 2.691,
+   "hours_freed": 288.1,
+   "value_ratio": 184.032
+  },
+  {
+   "wf_id": "complaint",
+   "workflow": "Complaint classification",
+   "outcome_unit": "complaints classified",
+   "manual_minutes": 3,
+   "review_minutes": 1,
+   "cost": 5.797,
+   "tokens": 1607506,
+   "outcomes": 1687,
+   "ai_cost_per_outcome": 0.003,
+   "manual_cost_per_outcome": 1.353,
+   "review_cost_per_outcome": 0.451,
+   "net_saving_per_outcome": 0.898,
+   "hours_freed": 56.233,
+   "value_ratio": 262.416
+  },
+  {
+   "wf_id": "fnol",
+   "workflow": "First-notice-of-loss triage",
+   "outcome_unit": "claims triaged",
+   "manual_minutes": 12,
+   "review_minutes": 3,
+   "cost": 69.281,
+   "tokens": 15504154,
+   "outcomes": 5559,
+   "ai_cost_per_outcome": 0.012,
+   "manual_cost_per_outcome": 5.411,
+   "review_cost_per_outcome": 1.353,
+   "net_saving_per_outcome": 4.045,
+   "hours_freed": 833.85,
+   "value_ratio": 325.602
+  }
+ ],
+ "value_nov_total": {
+  "ai_cost": 1938,
+  "manual_equivalent": 185515,
+  "review_cost": 53740,
+  "net_saving": 129836,
+  "hours_freed": 4871,
+  "outcomes": 35689
+ },
+ "forecast": {
+  "monthly_growth": 0.054,
+  "rows": [
+   {
+    "month": "2026-12",
+    "trend": 2091,
+    "optimised": 1006
+   },
+   {
+    "month": "2027-01",
+    "trend": 2203,
+    "optimised": 1060
+   },
+   {
+    "month": "2027-02",
+    "trend": 2321,
+    "optimised": 1117
+   },
+   {
+    "month": "2027-03",
+    "trend": 2445,
+    "optimised": 1177
+   }
+  ],
+  "optimised_saving_share": 0.519
+ }
+}

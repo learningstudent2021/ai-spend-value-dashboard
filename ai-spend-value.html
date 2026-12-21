@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Spend &amp; Value: Token Management for an Insurer | Mohamed Zishan Rasheed</title>
+  <meta name="description" content="Case study: a token-management dashboard for a fictional UK insurer. Where AI spend goes, wrong-sized models, waste, a runaway agent, and what the spend is worth.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { overflow-x: hidden; }
+    main.story { max-width: none; padding: 0; }
+    :root { --v: #9d6bff; --c: #22e4ff; --b: #4f8bff; --g: #2fe0b0; --ink: #6e6a9c; }
+
+    /* progress + slide navigator */
+    #prog { position: fixed; left: 0; top: 0; height: 3px; width: 0; z-index: 20; background: linear-gradient(90deg, var(--c), var(--v)); box-shadow: 0 0 12px var(--v); }
+    #dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 15; display: flex; flex-direction: column; gap: 10px; }
+    #dots a { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--ink); display: block; position: relative; transition: all .3s; }
+    #dots a.on { background: var(--v); border-color: var(--v); box-shadow: 0 0 12px var(--v); transform: scale(1.3); }
+    #dots a span { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: .75rem; color: var(--muted); background: rgba(7,7,13,.9); padding: 3px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    #dots a:hover span, #dots a:focus span { opacity: 1; }
+    #counter { position: fixed; left: 18px; bottom: 16px; z-index: 15; font-size: .8rem; color: var(--muted); letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+    #counter b { color: #fff; font-size: 1.1rem; }
+
+    /* hero */
+    .hero { position: relative; height: 100vh; min-height: 560px; display: grid; place-items: center; text-align: center; overflow: hidden; }
+    .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero .inner { position: relative; max-width: 900px; padding: 40px 24px; }
+    .hero .inner::before { content: ""; position: absolute; inset: -60px -40px; z-index: -1; background: radial-gradient(ellipse at center, rgba(7,7,13,.92) 35%, rgba(7,7,13,.6) 60%, transparent 75%); }
+    .kicker { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--c); }
+    .hero h1 { font-size: clamp(2.2rem, 5.6vw, 4.4rem); line-height: 1.05; margin: 14px 0 18px; background: linear-gradient(90deg, #fff, #cbb8ff 40%, var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+    .hero .sub { font-size: clamp(1rem, 1.8vw, 1.25rem); color: var(--muted); max-width: 720px; margin: 0 auto; }
+    .hero .by { margin-top: 22px; font-size: .85rem; color: var(--muted); }
+    .scroll-cue { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: .75rem; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
+    .scroll-cue::after { content: ""; display: block; width: 1px; height: 40px; margin: 8px auto 0; background: linear-gradient(var(--c), transparent); animation: cue 1.8s infinite; }
+    @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 60% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(1); opacity: 0; } }
+
+    /* scenes */
+    .scene { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 0 48px; max-width: 1240px; margin: 0 auto; padding: 0 56px 0 24px; }
+    .scene.flip .stage { order: 2; } .scene.flip .copy { order: 1; }
+    .stage { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+    .stage .frame { width: min(100%, 560px); aspect-ratio: 1 / 1; position: relative; transform: scale(calc(.72 + var(--z, 1) * .28)); opacity: calc(.15 + var(--z, 1) * .85); filter: blur(calc((1 - var(--z, 1)) * 6px)); }
+    .stage svg { width: 100%; height: 100%; overflow: visible; }
+    .copy { padding: 30vh 0 34vh; }
+    .copy p, .copy li { font-size: 1.13rem; line-height: 1.75; color: #d9d5ec; }
+    .copy p { margin: 0 0 1.1em; }
+    .copy .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .copy .reveal.in { opacity: 1; transform: none; }
+    .chapter { margin: 0 0 34px; }
+    .chapter .num { font-size: .8rem; letter-spacing: .3em; color: var(--c); }
+    .chapter h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.15; color: #fff; margin: 8px 0 0; text-shadow: 0 0 24px rgba(157,107,255,.45); }
+    .chapter.reveal { transform: scale(1.18); filter: blur(8px); transform-origin: left center; transition: opacity .9s, transform .9s cubic-bezier(.2,.8,.2,1), filter .9s; }
+    .chapter.reveal.in { transform: none; filter: none; }
+    .pull { font-size: clamp(1.4rem, 2.4vw, 1.9rem) !important; line-height: 1.35 !important; color: #fff !important; font-weight: 700; border-left: 3px solid var(--v); padding-left: 18px; margin: 1.4em 0 !important; }
+    .pull.c { border-color: var(--c); }
+    .solo { font-size: clamp(2.6rem, 6vw, 4.6rem) !important; font-weight: 800; color: #fff !important; line-height: 1 !important; margin: .4em 0 .5em !important; text-shadow: 0 0 30px var(--v); }
+    .defs { display: grid; gap: 12px; margin: 0 0 1.2em; }
+    .def { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: rgba(17,15,31,.7); }
+    .def b { color: var(--c); }
+    .def.o b { color: var(--v); }
+    .qs { list-style: none; padding: 0; margin: 0 0 1.2em; }
+    .qs li { border-left: 2px solid var(--v); padding: 4px 0 4px 14px; margin-bottom: 10px; color: #fff; }
+    h3.sub { font-size: 1.25rem; color: var(--c); margin: 2.2em 0 .8em; }
+    .caps { list-style: none; padding: 0; counter-reset: cap; }
+    .caps li { counter-increment: cap; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px 12px 56px; margin-bottom: 10px; position: relative; background: rgba(17,15,31,.6); }
+    .caps li::before { content: counter(cap, decimal-leading-zero); position: absolute; left: 16px; top: 12px; color: var(--v); font-weight: 800; }
+    .caps li b { color: #fff; display: block; }
+    .end { text-align: center; padding: 18vh 24px 14vh; max-width: 900px; margin: 0 auto; }
+    .end .last { font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.2; color: #fff; font-weight: 800; text-shadow: 0 0 30px var(--v); }
+    .end .back { display: inline-block; margin-top: 30px; color: var(--c); }
+
+    /* svg art helpers */
+    .lbl { font: 600 15px Inter, system-ui, sans-serif; fill: #e9e5ff; }
+    .lbl-s { font: 500 12.5px Inter, system-ui, sans-serif; fill: #b9b3d9; }
+    .glow-v { filter: url(#gv); } .glow-c { filter: url(#gc); }
+    .spin { transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
+    .spin.r { animation-direction: reverse; animation-duration: 28s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .floaty { animation: floaty 6s ease-in-out infinite; }
+    @keyframes floaty { 50% { transform: translateY(-10px); } }
+
+    @media (max-width: 900px) {
+      .scene, .scene.flip { grid-template-columns: 1fr; padding: 0 20px; }
+      .scene .stage, .scene.flip .stage { order: 0; height: 46vh; top: 0; z-index: 3; background: linear-gradient(#07070d 88%, rgba(7,7,13,0)); }
+      .scene .copy, .scene.flip .copy { order: 1; padding: 2vh 0 30vh; position: relative; z-index: 1; }
+      .stage .frame { width: min(100%, 44vh) !important; }
+      #counter { bottom: auto; top: 10px; left: auto; right: 12px; z-index: 25; }
+      #dots { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .copy .reveal, .chapter.reveal { opacity: 1; transform: none; filter: none; transition: none; }
+      .spin, .floaty, .scroll-cue::after { animation: none; }
+      .stage .frame { transform: none; opacity: 1; filter: none; }
+    }
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 1.2em; }
+    .stat-row div { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: rgba(17,15,31,.7); }
+    .stat-row b { display: block; font-size: 1.6rem; color: #fff; text-shadow: 0 0 16px var(--v); }
+    .stat-row span { font-size: .82rem; color: var(--muted); }
+    .cta { display: inline-block; margin: 8px 10px 0 0; padding: 12px 20px; border-radius: 12px; background: var(--v); color: #fff; text-decoration: none; font-weight: 700; box-shadow: 0 0 28px -6px var(--v); }
+    .cta.alt { background: none; border: 1px solid var(--c); color: var(--c); box-shadow: none; }
+    .copy table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 0 0 1.2em; }
+    .copy th, .copy td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+    .copy th { color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="prog" aria-hidden="true"></div>
+  <nav id="dots" aria-label="Sections"></nav>
+  <div id="counter" aria-hidden="true"><b>00</b> / 09</div>
+
+  <header>
+    <a class="brand" href="index.html">Zishan Rasheed</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="articles.html">Articles</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="story">
+    <section class="hero" id="s0">
+      <canvas id="heroFx" aria-hidden="true"></canvas>
+      <div class="inner">
+        <div class="kicker">Case study · Token management</div>
+        <h1>AI Spend &amp; Value: from tokens to business outcomes</h1>
+        <p class="sub">A token-management dashboard for an insurer: where the AI money goes, which tasks use the wrong model, what is wasted, and what the spend is actually worth.</p>
+        <p class="by">SQL · Python · JavaScript · December 2026 · <a href="ai-spend-dashboard.html" style="color:var(--c)">Open the live dashboard</a></p>
+      </div>
+      <div class="scroll-cue">Scroll</div>
+    </section>
+
+    <section class="scene" id="s1" data-title="The question">
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Six departments send token chips into a central model core."><g id="v1"></g></svg></div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">01</div><h2>The question</h2></div>
+        <p class="reveal">In my article <a href="hidden-economics-of-ai.html" style="color:var(--c)">The Hidden Economics of AI</a>, I asked who is keeping track once a whole organisation runs on AI. This project builds the answer: the dashboard a finance or operations team would need.</p>
+        <p class="pull reveal">Where is the money going, are we using the right model, what is wasted, and is it worth it?</p>
+        <p class="reveal">The company is <b>Aster Mutual</b>, a fictional UK insurer with 1,200 staff. Over 2026 it rolled out ten AI workflows across seven departments, from claims triage and customer chat to fraud screening and month-end reporting.</p>
+        <p class="reveal">No company publishes its internal AI logs, so the usage is <b>simulated</b>: a year of daily requests, tokens and tasks completed. Everything it is measured against is <b>real</b>: published per-token prices, the 2026 exchange rate and ONS pay data.</p>
+      </div>
+    </section>
+
+    <section class="scene flip" id="s2" data-title="Where the money goes">
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Two bars: Frontier models are 51% of tokens but 83% of spend."><g id="v2"></g></svg></div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">02</div><h2>Where the money goes</h2></div>
+        <div class="stat-row reveal"><div><b>£15,412</b><span>spent, Jan to Nov</span></div><div><b>3.4 bn</b><span>tokens</span></div><div><b>731k</b><span>requests</span></div></div>
+        <p class="reveal">Spend grew from £276 in January to about £1,940 a month by November, as more teams switched workflows on.</p>
+        <p class="reveal">The split by model is the first surprise. The most capable, most expensive tier handled about half the work but took most of the money.</p>
+        <p class="pull reveal">Frontier models: 51% of the tokens, 83% of the spend.</p>
+        <p class="reveal">That is not automatically wrong. Complex work needs a capable model. The question is whether every task sent there needed it.</p>
+      </div>
+    </section>
+
+    <section class="scene" id="s3" data-title="Budget vs actual">
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Budget versus actual bars for seven departments in November; six are over budget."><g id="v3"></g></svg></div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">03</div><h2>Budgets set in January didn't survive the year</h2></div>
+        <p class="reveal">Each department was given a monthly AI budget in January. It is the same budget-versus-actual discipline as any other cost line, applied to tokens.</p>
+        <p class="reveal">By November, <b>6 of 7 departments were over</b>. Claims spent £874 against £560 (+56%), Customer Service £549 against £380 (+45%), and Underwriting £283 against £170 (+67%).</p>
+        <p class="reveal">Over the year as a whole, Claims ran 13.5% over and Underwriting 18% over. Finance, with one big job a month, came in under.</p>
+        <p class="pull c reveal">Budgets that ignore growth and model choice go stale within months.</p>
+      </div>
+    </section>
+
+    <section class="scene flip" id="s4" data-title="The right model">
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Token chips move from a large Frontier core to smaller, cheaper cores while a savings counter rises to £5,464."><g id="v4"></g></svg></div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">04</div><h2>Using the right model for the task</h2></div>
+        <p class="reveal">Every workflow was given a task tier: <b>simple</b> (sorting complaints, first triage of a claim), <b>standard</b> (chat, summaries, emails) or <b>complex</b> (policy documents, the investigation agent, reporting).</p>
+        <p class="reveal">I then repriced every request as if it had gone to the model its tier needs: simple on Small, standard on Mid, complex on Frontier. Same tokens, different price.</p>
+        <div class="stat-row reveal"><div><b>43%</b><span>of spend on a bigger model than needed</span></div><div><b>£1,659</b><span>of Frontier spend on simple tasks</span></div><div><b>£5,464</b><span>saved by routing, 35%</span></div></div>
+        <p class="pull reveal">A simple classification task doesn't need the most powerful model.</p>
+      </div>
+    </section>
+
+    <section class="scene" id="s5" data-title="Paying twice">
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="A bar of input text: 52% repeats, only 6% was billed as cached; the cached share fills up as you scroll."><g id="v5"></g></svg></div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">05</div><h2>Paying again for the same words</h2></div>
+        <p class="reveal">Much of what each workflow sends is the same every time: its instructions, house style, policy wording and reference text. Providers bill repeated text at a fraction of the price if caching is switched on.</p>
+        <p class="pull reveal">52% of the text sent to the models repeats. Only 6% was billed at the cached rate.</p>
+        <p class="reveal">Serving 90% of that repeated text from the cache would have saved <b>£4,198</b> over the eleven months, about 27% of the bill, without changing a single answer.</p>
+      </div>
+    </section>
+
+    <section class="scene flip" id="s6" data-title="The runaway agent">
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Daily cost of the claims investigation agent from mid-August to mid-October, with a pink spike on 14 to 17 September."><g id="v6"></g></svg></div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">06</div><h2>The agent that wouldn't stop</h2></div>
+        <p class="reveal">The claims investigation agent works in loops: it retrieves files, analyses them, checks its own output and repeats. On <b>14 September</b> it started repeating far more than it needed to.</p>
+        <p class="reveal">For four days its cost per investigation ran at up to <b>10.6 times</b> its normal level. It burned <b>151 million tokens</b> and £927, of which £826 bought nothing extra.</p>
+        <p class="reveal">The detector compares each workflow's daily cost per task with its own median over the previous four weeks. It caught all four days and raised no false alarms anywhere else in the year.</p>
+        <p class="pull c reveal">A daily cap per workflow would have stopped it on day one.</p>
+      </div>
+    </section>
+
+    <section class="scene" id="s7" data-title="Is it worth it?">
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="A card reading 442 million tokens flips to 35,689 tasks done and 4,871 staff hours freed for £1,938."><g id="v7"></g></svg></div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">07</div><h2>Is it worth it?</h2></div>
+        <p class="reveal">A dashboard showing that a department used 442 million tokens in November tells management very little. So every workflow is tied to an outcome: claims triaged, enquiries resolved, emails drafted.</p>
+        <p class="reveal">Each task is then costed three ways: the AI cost, the time a person still spends checking it, and what it would cost by hand at the UK median wage (£20.81 an hour, ONS 2026) plus 30% on-costs.</p>
+        <table class="reveal">
+          <thead><tr><th>November</th><th>Customer chat</th><th>All 10 workflows</th></tr></thead>
+          <tbody>
+            <tr><td>Tasks done</td><td>11,989 enquiries</td><td>35,689</td></tr>
+            <tr><td>AI cost per task</td><td>4.6p</td><td>5.4p average</td></tr>
+            <tr><td>By hand per task</td><td>£3.61</td><td>£5.20 average</td></tr>
+            <tr><td>Staff hours freed, after checking</td><td>1,199</td><td>4,871</td></tr>
+          </tbody>
+        </table>
+        <p class="pull reveal">£1,938 of tokens freed about 4,900 staff hours. That is the business story.</p>
+        <p class="reveal">That figure covers API spend only. Licences, building the workflows and running them cost money too, and freed hours only count if they go to something useful.</p>
+      </div>
+    </section>
+
+    <section class="scene flip" id="s8" data-title="What comes next">
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Forecast from December to March: the current trend rises; with routing and caching fixed, spend roughly halves."><g id="v8"></g></svg></div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">08</div><h2>What comes next</h2></div>
+        <p class="reveal">Leaving out September's one-off, spend has grown by <b>5.4% a month</b> over the last six months. On that trend it reaches about £2,450 a month by March 2027.</p>
+        <p class="reveal">With routing and caching fixed, the same work costs about <b>half</b>: roughly £1,180 a month by March.</p>
+        <p class="pull reveal">The goal isn't the fewest tokens. It's the best outcome for the tokens used.</p>
+        <p class="reveal">Recommendations for Aster Mutual: route by task tier, switch on caching, cap each workflow's daily spend, review budgets every quarter, and report cost per outcome alongside cost per token.</p>
+      </div>
+    </section>
+
+    <section class="scene" id="s9" data-title="Method and limits">
+      <div class="stage"><div class="frame"><svg viewBox="0 0 560 560" role="img" aria-label="Data pipeline: simulated usage and real prices feed SQLite, SQL views, Python analysis, then the dashboard."><g id="v9"></g></svg></div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">09</div><h2>How it was built, and its limits</h2></div>
+        <p class="reveal"><b>Data:</b> a Python generator writes a year of daily usage for 10 workflows across 3 model tiers into SQLite: requests, input, cached and output tokens, and tasks completed. Growth, weekends, month-end reporting, model mix, caching behaviour and one runaway agent are built in.</p>
+        <p class="reveal"><b>Prices:</b> OpenAI API standard list prices, read 20 December 2026. Frontier is priced as gpt-6.3-astra ($8 in, $40 out per million tokens), Mid as gpt-6.2-sol ($2 / $10) and Small as gpt-6-luna ($0.10 / $0.50). They are converted at the 2026 average of $1.3408 to the pound.</p>
+        <p class="reveal"><b>Analysis:</b> SQL views price every row; Python does the routing what-if, caching, anomaly detection, value per task and the forecast.</p>
+        <p class="reveal"><b>Limits:</b> the usage is simulated, so the findings show the method, not one real company. Value counts API spend and staff time only. Task tiers and review times are assumptions. The forecast is a simple trend.</p>
+      </div>
+    </section>
+
+    <section class="end" id="s10">
+      <p class="reveal" style="color:var(--muted)">Knowing how much you spend is one thing.</p>
+      <p class="last reveal">Knowing why, where, and whether it's worth it is token management.</p>
+      <p class="reveal"><a class="cta" href="ai-spend-dashboard.html">Open the live dashboard &rarr;</a><a class="cta alt" href="https://github.com/learningstudent2021/ai-spend-value-dashboard">Code on GitHub &rarr;</a></p>
+      <a class="back reveal" href="projects.html">&larr; All projects</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; Mohamed Zishan Rasheed</p>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="gv" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="gc" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9d6bff"/><stop offset="1" stop-color="#9d6bff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="coreG"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#2fe0b0"/><stop offset="1" stop-color="#2fe0b0" stop-opacity="0"/></radialGradient>
+    </defs>
+  </svg>
+  <script src="ai-spend-story.js"></script>
+</body>
+</html>

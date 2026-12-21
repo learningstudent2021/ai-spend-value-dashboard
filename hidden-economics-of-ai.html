@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hidden Economics of AI: Why Token Management Might Become the Next Big Thing | Mohamed Zishan Rasheed</title>
+  <meta name="description" content="An exploratory article on tokens, what they cost, and why managing AI consumption could become as ordinary as managing electricity or internet usage.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { overflow-x: hidden; }
+    main.story { max-width: none; padding: 0; }
+    :root { --v: #9d6bff; --c: #22e4ff; --b: #4f8bff; --g: #2fe0b0; --ink: #6e6a9c; }
+
+    /* progress + slide navigator */
+    #prog { position: fixed; left: 0; top: 0; height: 3px; width: 0; z-index: 20; background: linear-gradient(90deg, var(--c), var(--v)); box-shadow: 0 0 12px var(--v); }
+    #dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 15; display: flex; flex-direction: column; gap: 10px; }
+    #dots a { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--ink); display: block; position: relative; transition: all .3s; }
+    #dots a.on { background: var(--v); border-color: var(--v); box-shadow: 0 0 12px var(--v); transform: scale(1.3); }
+    #dots a span { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: .75rem; color: var(--muted); background: rgba(7,7,13,.9); padding: 3px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    #dots a:hover span, #dots a:focus span { opacity: 1; }
+    #counter { position: fixed; left: 18px; bottom: 16px; z-index: 15; font-size: .8rem; color: var(--muted); letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+    #counter b { color: #fff; font-size: 1.1rem; }
+
+    /* hero */
+    .hero { position: relative; height: 100vh; min-height: 560px; display: grid; place-items: center; text-align: center; overflow: hidden; }
+    .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero .inner { position: relative; max-width: 900px; padding: 40px 24px; }
+    .hero .inner::before { content: ""; position: absolute; inset: -60px -40px; z-index: -1; background: radial-gradient(ellipse at center, rgba(7,7,13,.92) 35%, rgba(7,7,13,.6) 60%, transparent 75%); }
+    .kicker { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--c); }
+    .hero h1 { font-size: clamp(2.2rem, 5.6vw, 4.4rem); line-height: 1.05; margin: 14px 0 18px; background: linear-gradient(90deg, #fff, #cbb8ff 40%, var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+    .hero .sub { font-size: clamp(1rem, 1.8vw, 1.25rem); color: var(--muted); max-width: 720px; margin: 0 auto; }
+    .hero .by { margin-top: 22px; font-size: .85rem; color: var(--muted); }
+    .scroll-cue { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: .75rem; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
+    .scroll-cue::after { content: ""; display: block; width: 1px; height: 40px; margin: 8px auto 0; background: linear-gradient(var(--c), transparent); animation: cue 1.8s infinite; }
+    @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 60% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(1); opacity: 0; } }
+
+    /* scenes */
+    .scene { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 0 48px; max-width: 1240px; margin: 0 auto; padding: 0 56px 0 24px; }
+    .scene.flip .stage { order: 2; } .scene.flip .copy { order: 1; }
+    .stage { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+    .stage .frame { width: min(100%, 560px); aspect-ratio: 1 / 1; position: relative; transform: scale(calc(.72 + var(--z, 1) * .28)); opacity: calc(.15 + var(--z, 1) * .85); filter: blur(calc((1 - var(--z, 1)) * 6px)); }
+    .stage svg { width: 100%; height: 100%; overflow: visible; }
+    .copy { padding: 30vh 0 34vh; }
+    .copy p, .copy li { font-size: 1.13rem; line-height: 1.75; color: #d9d5ec; }
+    .copy p { margin: 0 0 1.1em; }
+    .copy .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .copy .reveal.in { opacity: 1; transform: none; }
+    .chapter { margin: 0 0 34px; }
+    .chapter .num { font-size: .8rem; letter-spacing: .3em; color: var(--c); }
+    .chapter h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.15; color: #fff; margin: 8px 0 0; text-shadow: 0 0 24px rgba(157,107,255,.45); }
+    .chapter.reveal { transform: scale(1.18); filter: blur(8px); transform-origin: left center; transition: opacity .9s, transform .9s cubic-bezier(.2,.8,.2,1), filter .9s; }
+    .chapter.reveal.in { transform: none; filter: none; }
+    .pull { font-size: clamp(1.4rem, 2.4vw, 1.9rem) !important; line-height: 1.35 !important; color: #fff !important; font-weight: 700; border-left: 3px solid var(--v); padding-left: 18px; margin: 1.4em 0 !important; }
+    .pull.c { border-color: var(--c); }
+    .solo { font-size: clamp(2.6rem, 6vw, 4.6rem) !important; font-weight: 800; color: #fff !important; line-height: 1 !important; margin: .4em 0 .5em !important; text-shadow: 0 0 30px var(--v); }
+    .defs { display: grid; gap: 12px; margin: 0 0 1.2em; }
+    .def { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: rgba(17,15,31,.7); }
+    .def b { color: var(--c); }
+    .def.o b { color: var(--v); }
+    .qs { list-style: none; padding: 0; margin: 0 0 1.2em; }
+    .qs li { border-left: 2px solid var(--v); padding: 4px 0 4px 14px; margin-bottom: 10px; color: #fff; }
+    h3.sub { font-size: 1.25rem; color: var(--c); margin: 2.2em 0 .8em; }
+    .caps { list-style: none; padding: 0; counter-reset: cap; }
+    .caps li { counter-increment: cap; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px 12px 56px; margin-bottom: 10px; position: relative; background: rgba(17,15,31,.6); }
+    .caps li::before { content: counter(cap, decimal-leading-zero); position: absolute; left: 16px; top: 12px; color: var(--v); font-weight: 800; }
+    .caps li b { color: #fff; display: block; }
+    .end { text-align: center; padding: 18vh 24px 14vh; max-width: 900px; margin: 0 auto; }
+    .end .last { font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.2; color: #fff; font-weight: 800; text-shadow: 0 0 30px var(--v); }
+    .end .back { display: inline-block; margin-top: 30px; color: var(--c); }
+
+    /* svg art helpers */
+    .lbl { font: 600 15px Inter, system-ui, sans-serif; fill: #e9e5ff; }
+    .lbl-s { font: 500 12.5px Inter, system-ui, sans-serif; fill: #b9b3d9; }
+    .glow-v { filter: url(#gv); } .glow-c { filter: url(#gc); }
+    .spin { transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
+    .spin.r { animation-direction: reverse; animation-duration: 28s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .floaty { animation: floaty 6s ease-in-out infinite; }
+    @keyframes floaty { 50% { transform: translateY(-10px); } }
+
+    @media (max-width: 900px) {
+      .scene, .scene.flip { grid-template-columns: 1fr; padding: 0 20px; }
+      .scene .stage, .scene.flip .stage { order: 0; height: 46vh; top: 0; z-index: 3; background: linear-gradient(#07070d 88%, rgba(7,7,13,0)); }
+      .scene .copy, .scene.flip .copy { order: 1; padding: 2vh 0 30vh; position: relative; z-index: 1; }
+      .stage .frame { width: min(100%, 44vh) !important; }
+      #counter { bottom: auto; top: 10px; left: auto; right: 12px; z-index: 25; }
+      #dots { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .copy .reveal, .chapter.reveal { opacity: 1; transform: none; filter: none; transition: none; }
+      .spin, .floaty, .scroll-cue::after { animation: none; }
+      .stage .frame { transform: none; opacity: 1; filter: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="prog" aria-hidden="true"></div>
+  <nav id="dots" aria-label="Sections"></nav>
+  <div id="counter" aria-hidden="true"><b>00</b> / 14</div>
+
+  <header>
+    <a class="brand" href="index.html">Zishan Rasheed</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="articles.html" aria-current="page">Articles</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="story">
+    <section class="hero" id="s0">
+      <canvas id="heroFx" aria-hidden="true"></canvas>
+      <div class="inner">
+        <div class="kicker">Articles &amp; observations · No. 01</div>
+        <h1>The Hidden Economics of AI: Why Token Management Might Become the Next Big Thing</h1>
+        <p class="sub">We talk a lot about AI capabilities. We talk less about what it costs to use them, how we measure that usage, and what happens when millions of people start relying on them every day.</p>
+        <p class="by">Mohamed Zishan Rasheed · December 2026 · 9 min read</p>
+      </div>
+      <div class="scroll-cue">Scroll</div>
+    </section>
+
+    <!-- 01 -->
+    <section class="scene" id="s1" data-title="Something I've been thinking about">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="Five chat bubbles appear one by one: understand something unfamiliar, work through an idea, analyse information, write code, get a second opinion.">
+          <g id="bubbles"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">01</div><h2>Something I've been thinking about...</h2></div>
+        <p class="reveal">I use AI almost every day. Sometimes it's to understand something unfamiliar, sometimes to work through an idea, analyse information, write code or simply get a second opinion on something.</p>
+        <p class="reveal">Like most people, I initially paid more attention to what these tools could do than how they actually worked behind the scenes.</p>
+        <p class="reveal">But recently, I found myself going down a different rabbit hole.</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="scene flip" id="s2" data-title="Tokens.">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="A rabbit hole of rotating rings, with the terms input tokens, output tokens, token limits, context windows and API pricing circling the word Tokens.">
+          <g id="hole"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <p class="solo reveal">Tokens.</p>
+        <p class="reveal">I'd come across the term before. Input tokens, output tokens, token limits, context windows, API pricing. They appeared in conversations about LLMs, AI development and model pricing.</p>
+        <p class="reveal">I understood that tokens had something to do with how language models process information. What I hadn't really considered was the bigger picture.</p>
+        <p class="reveal">If every interaction with an AI model consumes tokens, and those tokens have a cost, then what happens when an individual, a small business or an entire organisation starts depending on AI for everyday operations?</p>
+        <p class="pull reveal">More importantly, who is keeping track?</p>
+        <p class="reveal">That's where the idea of token management started to interest me.</p>
+        <p class="reveal">I don't think I've fully figured it out yet. But I suspect it's a subject worth understanding before AI consumption becomes as ordinary as electricity or internet usage.</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="scene" id="s3" data-title="What is a token?">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="The sentence 'More importantly, who is keeping track?' splits into coloured token pieces, with a running count.">
+          <g id="tokz"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">02</div><h2>First, what exactly is a token?</h2></div>
+        <p class="reveal">Let's start with the basics.</p>
+        <p class="reveal">A language model doesn't read text in quite the same way we do. It breaks information into smaller units called tokens.</p>
+        <p class="reveal">A token could be a complete word, part of a word, punctuation or even a combination of characters.</p>
+        <p class="reveal">For example, when I type a question into ChatGPT, the model processes that input as tokens. When it generates a response, that response is also made up of tokens.</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="scene flip" id="s4" data-title="Input and output">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="Input tokens flow into a glowing model core and output tokens flow out. A pair of gauges shows output usually weighs more per token than input.">
+          <g id="flow"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <p class="reveal">There are two basic categories worth understanding:</p>
+        <div class="defs reveal">
+          <div class="def"><b>Input tokens:</b> The information sent to the model. This includes the question, instructions, conversation history and any additional context provided.</div>
+          <div class="def o"><b>Output tokens:</b> The information generated by the model in response.</div>
+        </div>
+        <p class="reveal">Depending on the model and provider, input and output tokens are priced differently. In many cases, generating output costs more than processing input.</p>
+        <p class="reveal">This is an important distinction because the cost of using an AI model isn't necessarily determined by how many questions you ask.</p>
+        <p class="pull c reveal">It also depends on how much information you send, how much information the model generates, which model you use and how much work happens behind the scenes.</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="scene" id="s5" data-title="Two requests">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="Two token stacks: a short stack for summarising a paragraph, and a tower that keeps growing for analysing a 100-page report. Both are labelled one request.">
+          <g id="stacks"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <p class="reveal">Consider two requests.</p>
+        <p class="reveal">One asks an AI model to summarise a short paragraph.</p>
+        <p class="reveal">The other asks it to analyse a 100-page business report, compare several datasets, identify patterns and produce a detailed recommendation.</p>
+        <p class="pull reveal">Both are technically one request.</p>
+        <p class="reveal">But the amount of processing involved is very different.</p>
+        <p class="reveal">And that's where things start getting interesting.</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="scene flip" id="s6" data-title="Managing how we use it">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="A small business at the centre lights up five departments one by one, customer support, marketing content, internal reporting, document processing and sales analysis, while a monthly bill gauge rises.">
+          <g id="biz"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">03</div><h2>The problem isn't just using AI. It's managing how we use it.</h2></div>
+        <p class="reveal">Imagine a small business using an LLM to handle customer enquiries.</p>
+        <p class="reveal">Initially, the business might have a few hundred interactions a month. The costs seem manageable.</p>
+        <p class="reveal">Now imagine that business starts using AI for customer support, marketing content, internal reporting, document processing and sales analysis.</p>
+        <p class="reveal">Suddenly, AI isn't just an occasional productivity tool. It's becoming part of the business's operating model.</p>
+        <p class="reveal">Every interaction consumes resources.</p>
+        <p class="reveal">Some requests are simple. Others require lengthy context, multiple model calls, document retrieval and repeated processing.</p>
+        <p class="reveal">If the business doesn't monitor this activity, it might understand its monthly AI bill without really understanding what is driving it.</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="scene" id="s7" data-title="How much vs why">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="The words 'How much?' fade back as 'Why? Where? Worth it?' come forward.">
+          <g id="why"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <p class="reveal">And I think that's the distinction worth exploring.</p>
+        <p class="pull reveal">Knowing how much you spend is one thing.</p>
+        <p class="pull c reveal">Knowing why you're spending it, where the consumption is happening and whether you're getting sufficient value in return is another.</p>
+        <p class="reveal">This is where token management comes in.</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="scene flip" id="s8" data-title="What is token management?">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="Six question cards turn over one at a time: how many, which, right model, unnecessary, reuse, worth it.">
+          <g id="cards"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">04</div><h2>So, what is token management?</h2></div>
+        <p class="reveal">At its core, token management is about monitoring, controlling and optimising how AI models consume tokens.</p>
+        <p class="reveal">But I think it's bigger than simply trying to reduce usage.</p>
+        <p class="reveal">It involves asking a few fundamental questions:</p>
+        <ul class="qs reveal">
+          <li>How many tokens are being consumed?</li>
+          <li>Which applications, users or workflows are consuming them?</li>
+          <li>Are we using the right model for the task?</li>
+          <li>Are we sending unnecessary information to the model?</li>
+          <li>Are we paying repeatedly to process information that could be reused?</li>
+          <li>Is the output actually useful enough to justify the consumption?</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="scene" id="s9" data-title="A business resource">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="An electricity-style meter beside a balance scale that tips from 'tokens used' towards 'outcome'.">
+          <g id="meter"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <p class="pull reveal">Think of it as managing a business resource.</p>
+        <p class="reveal">A company doesn't simply monitor how much electricity it uses. It looks at which departments consume the most, where inefficiencies exist and whether that consumption contributes to productivity.</p>
+        <p class="reveal">Why shouldn't we approach AI consumption in a similar way?</p>
+        <p class="reveal">I see token management developing along those lines.</p>
+        <p class="reveal">It could involve monitoring dashboards, usage limits, cost allocation, model selection, caching, prompt optimisation and automated routing between different models.</p>
+        <p class="reveal">The objective isn't to use the fewest tokens possible.</p>
+        <p class="pull c reveal">It's to get the best possible outcome from the resources being consumed.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="scene flip" id="s10" data-title="Who needs it?">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="Four nested circles, from individuals in the centre to students, small businesses and large corporations. The view zooms out ring by ring as you read.">
+          <g id="rings"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">05</div><h2>Who actually needs token management?</h2></div>
+        <p class="reveal">This is where I think the conversation becomes much more interesting.</p>
+        <p class="reveal">It's tempting to assume that token management is something reserved for AI developers or large technology companies.</p>
+        <p class="reveal">I don't think that's necessarily the case.</p>
+        <p class="reveal">The scale might differ, but the underlying problem exists across different types of users.</p>
+
+        <h3 class="sub reveal" data-ring="0">1. Individuals and independent professionals</h3>
+        <p class="reveal">Consider someone who uses AI to write reports, research markets, prepare presentations, analyse spreadsheets or develop software.</p>
+        <p class="reveal">They might use several AI platforms without giving much thought to how much processing each task requires.</p>
+        <p class="reveal">For an individual, token management could be as simple as understanding usage limits, choosing an appropriate subscription or monitoring API expenditure.</p>
+        <p class="reveal">For a freelancer or independent consultant, it could become more important.</p>
+        <p class="reveal">If AI is part of the service they provide to clients, model usage becomes an operating expense.</p>
+        <p class="reveal">A consultant who uses AI to analyse documents for ten clients needs to understand whether the cost of that processing is reflected in the price of their services.</p>
+        <p class="reveal">Otherwise, increased productivity could come with an unexpected increase in operating costs.</p>
+
+        <h3 class="sub reveal" data-ring="1">2. Students and researchers</h3>
+        <p class="reveal">Students are another interesting group.</p>
+        <p class="reveal">AI is increasingly being used to understand academic concepts, explore research topics, summarise literature, organise information and assist with coding.</p>
+        <p class="reveal">Imagine a postgraduate student using an LLM throughout a research project.</p>
+        <p class="reveal">There could be hundreds of interactions involving research papers, lengthy documents, statistical explanations and multiple rounds of questions.</p>
+        <p class="reveal">Understanding token consumption could help students make better decisions about which tools they use and how they structure their interactions.</p>
+        <p class="reveal">It also introduces an interesting question about access.</p>
+        <p class="pull reveal">If advanced AI tools become increasingly important in education, will students who understand how to manage their AI resources have an advantage over those who simply use whatever tool is available?</p>
+        <p class="reveal">I don't have a definitive answer, but I think it's worth considering.</p>
+
+        <h3 class="sub reveal" data-ring="2">3. Small and medium-sized businesses</h3>
+        <p class="reveal">For smaller businesses, the implications could be considerably more practical.</p>
+        <p class="reveal">Imagine a company with 15 employees using AI across different departments.</p>
+        <p class="reveal">The marketing team generates content. Finance uses AI to process and interpret reports. Customer support uses an AI assistant. Management uses it to prepare summaries and analyse business performance.</p>
+        <p class="reveal">Individually, these activities might appear inexpensive.</p>
+        <p class="reveal">Collectively, they represent a growing operational expense.</p>
+        <p class="reveal">Without proper monitoring, management could struggle to identify which activities are generating value and which are simply consuming resources.</p>
+        <p class="reveal">A token management system could help allocate usage budgets, establish limits, monitor departmental consumption and identify opportunities to reduce unnecessary processing.</p>
+        <p class="reveal">It could also help businesses choose between different models depending on the complexity of the task.</p>
+        <p class="reveal">A simple classification task might not require an expensive, highly capable model.</p>
+        <p class="reveal">A complex financial analysis might justify using one.</p>
+        <p class="pull c reveal">The idea is to match the resource to the requirement rather than use the most powerful option for everything.</p>
+
+        <h3 class="sub reveal" data-ring="3">4. Large corporations</h3>
+        <p class="reveal">Now take the same idea and multiply it across thousands of employees, departments, applications and automated workflows.</p>
+        <p class="reveal">The complexity changes considerably.</p>
+        <p class="reveal">Large organisations might use several AI providers, different models and internally developed applications.</p>
+        <p class="reveal">Some departments might operate independently, each with its own API keys, usage budgets and AI integrations.</p>
+        <p class="reveal">There needs to be visibility across the organisation.</p>
+        <ul class="qs reveal">
+          <li>Which department is consuming the most tokens?</li>
+          <li>Which workflows are generating the highest costs?</li>
+          <li>Are employees using expensive models for relatively simple tasks?</li>
+          <li>Are automated agents repeatedly processing the same information?</li>
+          <li>Can management connect AI expenditure to actual business outcomes?</li>
+        </ul>
+        <p class="reveal">At this scale, token management starts looking less like an individual productivity practice and more like an organisational governance function.</p>
+        <p class="reveal">It could become part of financial planning, IT infrastructure management and operational performance monitoring.</p>
+        <p class="reveal">And that brings us to something I find particularly interesting.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="scene" id="s11" data-title="The token manager">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="A token management dashboard whose six panels light up in turn. A card reading '10 million tokens' flips to reveal '5,000 customer enquiries processed'.">
+          <g id="dash"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">06</div><h2>The emergence of the token manager</h2></div>
+        <p class="reveal">I'm not necessarily suggesting that every organisation will need to hire someone with the job title Token Manager.</p>
+        <p class="reveal">At least, not yet.</p>
+        <p class="reveal">But I do think the responsibilities associated with managing AI consumption could become increasingly important.</p>
+        <p class="reveal">Consider what a token management platform might actually do.</p>
+        <p class="reveal">It could:</p>
+        <ol class="caps">
+          <li class="reveal" data-cap="0"><b>Monitor consumption</b>Track input and output tokens across users, departments, applications and AI models.</li>
+          <li class="reveal" data-cap="1"><b>Control expenditure</b>Set budgets, establish usage limits and generate alerts when consumption exceeds expected levels.</li>
+          <li class="reveal" data-cap="2"><b>Optimise model selection</b>Direct simple tasks towards smaller, more economical models while reserving more capable models for complex work.</li>
+          <li class="reveal" data-cap="3"><b>Reduce unnecessary consumption</b>Identify repetitive prompts, excessive context, unnecessary output and inefficient workflows.</li>
+          <li class="reveal" data-cap="4"><b>Improve resource allocation</b>Help organisations understand where AI resources are being consumed and whether that consumption is producing meaningful results.</li>
+          <li class="reveal" data-cap="5"><b>Measure return on AI</b>Connect the cost of AI usage with measurable outcomes such as reduced processing time, improved productivity, lower operating costs or increased revenue.</li>
+        </ol>
+        <p class="reveal">The last point is particularly important.</p>
+        <p class="reveal" data-flip="1">A dashboard showing that a department consumed 10 million tokens doesn't tell management very much on its own.</p>
+        <p class="reveal">But a dashboard showing that those tokens helped process 5,000 customer enquiries, reduced manual work and improved response times starts telling a business story.</p>
+        <p class="pull reveal">The conversation needs to move beyond consumption towards value.</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="scene flip" id="s12" data-title="Why it matters">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="An agent loop: retrieve information, analyse documents, use tools, generate a report, review its own output, repeat. A token counter climbs with every lap.">
+          <g id="loop"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">07</div><h2>Why this might become increasingly important</h2></div>
+        <p class="reveal">I think one of the biggest changes in AI is the movement from simple conversations towards more complex, automated workflows.</p>
+        <p class="reveal">Today, someone might ask an AI model a question and receive an answer.</p>
+        <p class="reveal">But AI systems are increasingly being designed to perform sequences of tasks.</p>
+        <p class="reveal">An AI agent might retrieve information, analyse documents, use external tools, generate a report, review its own output and repeat certain steps until a task is completed.</p>
+        <p class="reveal">Each additional interaction with a model can consume more tokens.</p>
+        <p class="reveal">And unlike a traditional software application, where the cost of an additional user interaction can often be relatively predictable, AI processing costs can vary considerably depending on what the system is asked to do.</p>
+        <p class="reveal">This creates a different kind of management challenge.</p>
+        <p class="reveal">An organisation might know how many employees use its AI tools, but that doesn't necessarily tell it how much processing those employees generate.</p>
+        <p class="reveal">It might know the monthly expenditure, but not which workflows are responsible for it.</p>
+        <p class="reveal">As AI becomes more deeply embedded in business operations, understanding these costs will become increasingly important.</p>
+        <p class="reveal">Recent discussions around AI economics are already moving in this direction. The industry is beginning to explore concepts such as AI FinOps and TokenOps, which apply financial and operational management principles to AI consumption.</p>
+        <p class="reveal">The underlying message is relatively straightforward.</p>
+        <p class="pull c reveal">AI expenditure needs to be understood, measured and connected to business outcomes.</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="scene" id="s13" data-title="Still exploring">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="Open questions drift like a constellation of cards around a large question mark.">
+          <g id="qcloud"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">08</div><h2>A few things I'm still trying to understand</h2></div>
+        <p class="reveal">There are several questions I think deserve further exploration.</p>
+        <ul class="qs reveal">
+          <li>Will token management eventually become a standard feature across AI platforms, much like cloud usage dashboards?</li>
+          <li>Could independent token management platforms emerge to monitor consumption across different providers such as OpenAI, Google and Anthropic?</li>
+          <li>Will businesses eventually allocate token budgets to individual employees or departments?</li>
+          <li>Could we see organisations comparing productivity against token consumption in the same way they currently measure other operational costs?</li>
+        </ul>
+        <p class="reveal">And perhaps the most interesting question:</p>
+        <p class="pull reveal">If AI becomes a standard part of almost every business workflow, could managing AI consumption become a skill that employers actively look for?</p>
+        <p class="reveal">I suspect the answer to at least some of these questions will become clearer over the next few years.</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="scene flip" id="s14" data-title="Final thoughts">
+      <div class="stage"><div class="frame">
+        <svg viewBox="0 0 560 560" role="img" aria-label="Four lanes light up in turn: individuals, students, small businesses and large organisations, each with what managing AI consumption could mean for them.">
+          <g id="lanes"></g>
+        </svg>
+      </div></div>
+      <div class="copy">
+        <div class="chapter reveal"><div class="num">09</div><h2>Final thoughts</h2></div>
+        <p class="reveal">I started looking into tokens because I wanted to understand something that kept appearing in discussions about large language models.</p>
+        <p class="reveal">What I found was a much bigger conversation about resource management, operational efficiency and the economics of artificial intelligence.</p>
+        <p class="reveal">We are becoming increasingly comfortable using AI. But I wonder how many of us actually understand the resources being consumed every time we interact with these systems.</p>
+        <p class="reveal" data-lane="0">For individuals, it might mean being more conscious of usage.</p>
+        <p class="reveal" data-lane="1">For students, it could mean understanding how to make better use of limited resources.</p>
+        <p class="reveal" data-lane="2">For small businesses, it could mean controlling an emerging operational expense.</p>
+        <p class="reveal" data-lane="3">For large organisations, it could mean developing an entirely new layer of financial and operational oversight.</p>
+        <p class="reveal">I wouldn't claim that token management is a fully established discipline yet, or that every individual and business needs a dedicated system today.</p>
+        <p class="reveal">But the direction seems worth paying attention to.</p>
+      </div>
+    </section>
+
+    <section class="end" id="s15">
+      <p class="reveal" style="color:var(--muted)">We've spent the last few years exploring what AI can do.</p>
+      <p class="last reveal">Perhaps the next phase will involve understanding how to manage it properly.</p>
+      <p class="reveal" style="color:var(--muted);font-size:1.15rem">And I think that's a conversation worth being part of.</p>
+      <p class="reveal" style="margin-top:34px"><a href="ai-spend-value.html" style="display:inline-block;padding:12px 20px;border-radius:12px;background:var(--v);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 0 28px -6px var(--v)">See it built: the AI Spend &amp; Value Dashboard &rarr;</a></p>
+      <a class="back reveal" href="articles.html">&larr; All articles</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; Mohamed Zishan Rasheed</p>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="gv" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="gc" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9d6bff"/><stop offset="1" stop-color="#9d6bff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="vc" x1="0" x2="1"><stop offset="0" stop-color="#22e4ff"/><stop offset="1" stop-color="#9d6bff"/></linearGradient>
+    </defs>
+  </svg>
+
+  <script src="token-story.js"></script>
+</body>
+</html>
