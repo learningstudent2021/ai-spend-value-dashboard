@@ -1,0 +1,251 @@
+{
+ "oversize": [
+  0,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "cache_hit": [
+  0.12,
+  0.3,
+  0.5,
+  0.7,
+  0.9
+ ],
+ "grid": [
+  {
+   "oversize": 0,
+   "cache_hit": 0.12,
+   "total": 11513,
+   "routing_saving": 0,
+   "caching_saving": 2792,
+   "nov_cost": 1424,
+   "depts_over_nov": 0
+  },
+  {
+   "oversize": 0,
+   "cache_hit": 0.3,
+   "total": 10869,
+   "routing_saving": 0,
+   "caching_saving": 2148,
+   "nov_cost": 1341,
+   "depts_over_nov": 0
+  },
+  {
+   "oversize": 0,
+   "cache_hit": 0.5,
+   "total": 10153,
+   "routing_saving": 0,
+   "caching_saving": 1432,
+   "nov_cost": 1250,
+   "depts_over_nov": 0
+  },
+  {
+   "oversize": 0,
+   "cache_hit": 0.7,
+   "total": 9437,
+   "routing_saving": 0,
+   "caching_saving": 716,
+   "nov_cost": 1158,
+   "depts_over_nov": 0
+  },
+  {
+   "oversize": 0,
+   "cache_hit": 0.9,
+   "total": 8721,
+   "routing_saving": 0,
+   "caching_saving": 0,
+   "nov_cost": 1066,
+   "depts_over_nov": 0
+  },
+  {
+   "oversize": 0.25,
+   "cache_hit": 0.12,
+   "total": 12438,
+   "routing_saving": 1366,
+   "caching_saving": 3139,
+   "nov_cost": 1597,
+   "depts_over_nov": 2
+  },
+  {
+   "oversize": 0.25,
+   "cache_hit": 0.3,
+   "total": 11713,
+   "routing_saving": 1266,
+   "caching_saving": 2415,
+   "nov_cost": 1502,
+   "depts_over_nov": 1
+  },
+  {
+   "oversize": 0.25,
+   "cache_hit": 0.5,
+   "total": 10908,
+   "routing_saving": 1154,
+   "caching_saving": 1610,
+   "nov_cost": 1397,
+   "depts_over_nov": 1
+  },
+  {
+   "oversize": 0.25,
+   "cache_hit": 0.7,
+   "total": 10103,
+   "routing_saving": 1043,
+   "caching_saving": 805,
+   "nov_cost": 1292,
+   "depts_over_nov": 1
+  },
+  {
+   "oversize": 0.25,
+   "cache_hit": 0.9,
+   "total": 9298,
+   "routing_saving": 932,
+   "caching_saving": 0,
+   "nov_cost": 1187,
+   "depts_over_nov": 1
+  },
+  {
+   "oversize": 0.5,
+   "cache_hit": 0.12,
+   "total": 13429,
+   "routing_saving": 2732,
+   "caching_saving": 3492,
+   "nov_cost": 1711,
+   "depts_over_nov": 4
+  },
+  {
+   "oversize": 0.5,
+   "cache_hit": 0.3,
+   "total": 12623,
+   "routing_saving": 2531,
+   "caching_saving": 2686,
+   "nov_cost": 1607,
+   "depts_over_nov": 4
+  },
+  {
+   "oversize": 0.5,
+   "cache_hit": 0.5,
+   "total": 11728,
+   "routing_saving": 2309,
+   "caching_saving": 1791,
+   "nov_cost": 1491,
+   "depts_over_nov": 3
+  },
+  {
+   "oversize": 0.5,
+   "cache_hit": 0.7,
+   "total": 10832,
+   "routing_saving": 2086,
+   "caching_saving": 895,
+   "nov_cost": 1376,
+   "depts_over_nov": 2
+  },
+  {
+   "oversize": 0.5,
+   "cache_hit": 0.9,
+   "total": 9937,
+   "routing_saving": 1863,
+   "caching_saving": 0,
+   "nov_cost": 1260,
+   "depts_over_nov": 1
+  },
+  {
+   "oversize": 0.75,
+   "cache_hit": 0.12,
+   "total": 14421,
+   "routing_saving": 4098,
+   "caching_saving": 3845,
+   "nov_cost": 1825,
+   "depts_over_nov": 4
+  },
+  {
+   "oversize": 0.75,
+   "cache_hit": 0.3,
+   "total": 13533,
+   "routing_saving": 3797,
+   "caching_saving": 2958,
+   "nov_cost": 1711,
+   "depts_over_nov": 4
+  },
+  {
+   "oversize": 0.75,
+   "cache_hit": 0.5,
+   "total": 12547,
+   "routing_saving": 3463,
+   "caching_saving": 1972,
+   "nov_cost": 1585,
+   "depts_over_nov": 4
+  },
+  {
+   "oversize": 0.75,
+   "cache_hit": 0.7,
+   "total": 11561,
+   "routing_saving": 3129,
+   "caching_saving": 986,
+   "nov_cost": 1459,
+   "depts_over_nov": 3
+  },
+  {
+   "oversize": 0.75,
+   "cache_hit": 0.9,
+   "total": 10575,
+   "routing_saving": 2795,
+   "caching_saving": 0,
+   "nov_cost": 1333,
+   "depts_over_nov": 2
+  },
+  {
+   "oversize": 1.0,
+   "cache_hit": 0.12,
+   "total": 15412,
+   "routing_saving": 5464,
+   "caching_saving": 4198,
+   "nov_cost": 1938,
+   "depts_over_nov": 4
+  },
+  {
+   "oversize": 1.0,
+   "cache_hit": 0.3,
+   "total": 14443,
+   "routing_saving": 5063,
+   "caching_saving": 3229,
+   "nov_cost": 1815,
+   "depts_over_nov": 4
+  },
+  {
+   "oversize": 1.0,
+   "cache_hit": 0.5,
+   "total": 13367,
+   "routing_saving": 4617,
+   "caching_saving": 2153,
+   "nov_cost": 1679,
+   "depts_over_nov": 4
+  },
+  {
+   "oversize": 1.0,
+   "cache_hit": 0.7,
+   "total": 12290,
+   "routing_saving": 4172,
+   "caching_saving": 1076,
+   "nov_cost": 1542,
+   "depts_over_nov": 4
+  },
+  {
+   "oversize": 1.0,
+   "cache_hit": 0.9,
+   "total": 11214,
+   "routing_saving": 3726,
+   "caching_saving": 0,
+   "nov_cost": 1405,
+   "depts_over_nov": 3
+  }
+ ],
+ "defaults": {
+  "oversize": 1.0,
+  "cache_hit": 0.12
+ },
+ "no_runaway": {
+  "flagged_days": 0,
+  "flags": []
+ }
+}

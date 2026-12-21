@@ -11,7 +11,7 @@ q = lambda s: pd.read_sql(s, con)
 by = q("""SELECT month, dept_id, tier, ROUND(SUM(cost_gbp), 2) cost, SUM(tokens) tokens FROM usage_cost GROUP BY month, dept_id, tier""")
 depts = q("SELECT dept_id, department, monthly_budget_gbp budget FROM departments").to_dict("records")
 data = {
-    "company": "Aster Mutual (fictional UK insurer, 1,200 staff)",
+    "company": "Aster Mutual (fictional UK insurer, 1,200 staff), stress-test scenario with planted problems",
     "period": "January to November 2026",
     "months": sorted(by.month.unique().tolist()),
     "depts": depts,
@@ -36,6 +36,7 @@ ag = q("""SELECT date, ROUND(SUM(cost_gbp), 2) cost, SUM(tokens) tokens FROM usa
           WHERE wf_id = 'agent' AND date BETWEEN '2026-08-17' AND '2026-10-11' GROUP BY date ORDER BY date""")
 data["agent_daily"] = ag.to_dict("records")
 data["budget_nov"] = f["budget_vs_actual_nov"]
+data["sweep"] = json.loads((ROOT / "sweep.json").read_text())
 
 (ROOT / "ai-spend-data.json").write_text(json.dumps(data, separators=(",", ":"), default=float))
 print("ok", round((ROOT / "ai-spend-data.json").stat().st_size / 1024), "KB", data["cache_saving_nov"], data["nov_cost"], data["nov_tokens"])
