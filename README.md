@@ -4,7 +4,7 @@ A token-management oversight dashboard for **Aster Mutual, a fictional UK insure
 
 > **This is a stress test, not a discovery.** The usage is simulated, and three common problems are **planted on purpose** so the dashboard can show how it finds and sizes them. The savings below are only as large as the problems planted. The analysis code never reads the planted settings, so it would run unchanged on real usage logs.
 
-**Live dashboard:** [ai-spend-dashboard.html](https://learningstudent2021.github.io/MY-PORTFOLIO-26/ai-spend-dashboard.html) · **Case study:** [ai-spend-value.html](https://learningstudent2021.github.io/MY-PORTFOLIO-26/ai-spend-value.html) · **The article behind it:** [The Hidden Economics of AI](https://learningstudent2021.github.io/MY-PORTFOLIO-26/hidden-economics-of-ai.html)
+**Live dashboard:** [ai-spend-dashboard.html](https://learningstudent2021.github.io/ai-spend-dashboard.html) · **Case study:** [ai-spend-value.html](https://learningstudent2021.github.io/cv/ai-spend-value.html) · **The article behind it:** [The Hidden Economics of AI](https://learningstudent2021.github.io/cv/hidden-economics-of-ai.html)
 
 ![Dashboard](p5_dashboard.png)
 
